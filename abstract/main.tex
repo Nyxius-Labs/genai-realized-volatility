@@ -66,7 +66,7 @@
 \newtheorem{defn}{Definition}[section]
 
 \title{\textbf{Generative AI and the Realized Risk of Exposed Stocks}\\[4pt]
-\normalsize Option prices priced a rise in risk for exposed firms. Realized volatility rose about half as much, and no rise is detected within industries.}
+\normalsize Option prices priced a rise in risk for exposed firms. Realized volatility rose about half as much, and no rise is detected within industries.\thanks{Code and data: \url{https://github.com/Nyxius-Labs/genai-realized-volatility}}}
 \author{
   Brandon Yee\thanks{Boston University, \texttt{bdyee@bu.edu}; Nyx(ius) Labs, \texttt{brandon@nyxius.io}}\\
   \and
@@ -91,12 +91,12 @@ November 2026. We have no option data and compare with the published estimate. I
 real rise, but about half the implied one. Within two-digit industries no rise is detected: the estimated change is \wlrv\%
 (95\% interval \wlo\% to \whi\%) over the first two years and \wextlrv\% (\wextlo\%
 to \wexthi\%) through 2026, as is idiosyncratic volatility. Pre-release coefficients are jointly non-zero, so
-the inference rests on a relative-magnitudes check (post hoc): a 7\% rise is excluded unless post-release departures from
+the inference rests on a relative-magnitudes check (post hoc): a 7\% rise in the two-year average is excluded (upper 97.5\% bound) unless post-release departures from
 parallel trends exceed \rrbreakseven{} times the largest pre-release swing. The exposure measure is also noisy within
 industries and large firms lean positive. Within industries through 2026, systematic
 volatility rose against the cap-weighted S\&P 500, whose make-up changed
 (\rvextlsvol\%, s.e.\ \rvextlsvolse; uncorrected $p=\rvextlsvolp$), but not against an
-equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc): the S\&P 500 result looks like a change in the index.
+equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc): the S\&P 500 result looks like a change in the index (no formal test).
 \end{abstract}
 
 % ==================================================================
@@ -112,8 +112,8 @@ and it feeds hedging budgets and risk limits; we ask how much of the rise showed
 \begin{keyidea}
 Realized volatility of workforce-exposed firms rose after ChatGPT, by about half
 of what option prices implied, mostly between industries. Compared with peers in its own two-digit
-industry, the typical exposed firm shows no detectable rise, in total or in its firm-specific part. A risk team has no
-basis here for a firm-level premium within an industry because a workforce score is high, and volatility measured against the
+industry, the typical exposed firm shows no detectable rise, in total or in its firm-specific part. The evidence does not
+support a firm-level premium within an industry because a workforce score is high, and volatility measured against the
 cap-weighted index partly reflects the index's own change.
 \end{keyidea}
 
