@@ -1,6 +1,6 @@
 """Main analysis, following docs/analysis_plan.md.
 
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/analysis.py
+Run: python3 code/analysis.py
 Needs data/monthly_vol.csv, data/daily_returns.pkl, data/market_daily.csv (build_panel.py) and
 data/tenk_counts.csv (fetch_10k.py). Writes output/results.md, output/numbers.tex, output/tab_*.tex, figures/*.png.
 """

@@ -1,7 +1,7 @@
 """Did AI-exposed firms rewrite their filings more after ChatGPT? change = 1 - tf-idf cosine similarity to the same form
 a year earlier (output/similarity.csv from lazy_prices.py both). DiD on workforce exposure (Eisfeldt et al.) and 10-K
 AI-term exposure; firm x form FE and form x quarter x SIC2 FE; SE by firm.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/rewrite_test.py"""
+Run: python3 code/rewrite_test.py"""
 import pathlib, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))

@@ -3,7 +3,7 @@
 farr::gvkey_ciks, CRAN, MIT licence).
 
 Exposure: z-score of firmgenaiexp_estz_total (and of the core-task part) across matched sample firms.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/pilot_workforce.py
+Run: python3 code/pilot_workforce.py
 """
 import pathlib, sys
 import numpy as np, pandas as pd

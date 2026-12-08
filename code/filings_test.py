@@ -1,5 +1,5 @@
 """Did ChatGPT speed up how prices absorb 10-K and 10-Q filings? Follows docs/plan_filings.md.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/filings_test.py
+Run: python3 code/filings_test.py
 """
 import pathlib, sys
 import numpy as np, pandas as pd

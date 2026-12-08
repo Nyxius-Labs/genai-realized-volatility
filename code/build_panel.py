@@ -4,7 +4,7 @@ Inputs : data/raw/daily/*.json (fetch_prices.py), data/raw/F-F_Research_Data_Fac
 Outputs: data/daily_returns.pkl  (date x ticker matrix of simple returns, total-return adjusted)
          data/market_daily.csv   (SPY return, VIX close, FF3 factors)
          data/monthly_vol.csv    (firm-month: total, systematic and idiosyncratic volatility, beta, n days)
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/build_panel.py
+Run: python3 code/build_panel.py
 """
 import json, pathlib
 import numpy as np, pandas as pd

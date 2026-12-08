@@ -4,7 +4,7 @@ Inputs: output/did.csv, did_workforce.csv, event_*.csv, beta_checks.csv, numbers
 pilot_beta.py); output/talk_v2.log (pilot_talk.py); output/lazy_prices_portfolios.csv and similarity.csv
 (lazy_prices.py both sim_tf); output/obfuscation.csv (obfuscation.py).
 Writes paper/numbers.tex, paper/tables/*.tex, paper/figures/*.pdf.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/paper_exhibits.py
+Run: python3 code/paper_exhibits.py
 """
 import json, pathlib, re, sys
 import numpy as np, pandas as pd

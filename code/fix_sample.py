@@ -13,7 +13,7 @@ This script keeps every row the original pipeline produced and adds what was mis
 - the pre and post 10-Ks for every $1bn+ CIK without a pre row, searching the full filing history (recent + older pages).
 It writes data/mcap_2022_11_v2.csv and data/tenk_counts_v2.csv; the originals are left untouched.
 Needs network access to SEC EDGAR with a declared User-Agent: SEC_UA='Name email'.
-Run: SEC_UA="$(cat ~/.config/sec_ua)" PYTHONPATH=~/economics/pilots/.pylib python3 code/fix_sample.py
+Run: SEC_UA="$(cat ~/.config/sec_ua)" python3 code/fix_sample.py
 """
 import gzip, json, os, pathlib, re, sys, time, urllib.request, urllib.error
 import pandas as pd

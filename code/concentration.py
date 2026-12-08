@@ -9,7 +9,7 @@
 3. Cost of equity. Practitioner betas: 104 weekly returns ending 30 Nov 2022 and ending 25 Nov 2026, on SPY and on RSP.
    CAPM cost of equity = beta x 5.5% market risk premium (Damodaran-style assumption, stated in the paper as such).
    Change by workforce-exposure quintile; value-weighted dollar change = change x market value on 30 Nov 2022.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/concentration.py
+Run: python3 code/concentration.py
 """
 import json, pathlib, sys
 import numpy as np, pandas as pd

@@ -7,7 +7,7 @@ industry return (data/aibeta.csv); also the partial R^2 of the AI factor.
 Design: stacked event study. For each first-mention quarter c (2023Q1-2025Q4), treated = firms first mentioning in c;
 controls = firms not mentioning before c+5 (or never). Window: quarters -4..+4. FE: firm x stack, SIC2 x quarter x stack.
 SE clustered by firm.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/pilot_talk.py
+Run: python3 code/pilot_talk.py
 """
 import pathlib, sys
 import numpy as np, pandas as pd

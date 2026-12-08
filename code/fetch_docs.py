@@ -2,7 +2,7 @@
 
 Stores gzipped JSON {word: count} per accession in data/raw/wordcounts/. Text: HTML tags and entities removed,
 lowercase, letter-only tokens of length >= 2. Resumable.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/fetch_docs.py [10-K|10-Q|both]
+Run: python3 code/fetch_docs.py [10-K|10-Q|both]
 """
 import gzip, html, json, pathlib, re, sys, time, urllib.request
 from collections import Counter

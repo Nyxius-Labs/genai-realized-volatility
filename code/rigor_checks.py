@@ -9,7 +9,7 @@
 7. All four named AI days from the plan, in standard deviations from the mean daily slope.
 8. corr(SPY, RSP) by year; year-on-year change in firm volatility (the "typical change" benchmark).
 
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/rigor_checks.py
+Run: python3 code/rigor_checks.py
 Writes output/rigor_checks.csv (one row per estimate) and output/rigor_numbers.json.
 """
 import json, pathlib, sys

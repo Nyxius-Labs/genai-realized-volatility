@@ -6,7 +6,7 @@ Shares: SEC dei EntityCommonStockSharesOutstanding. First the CY2022Q3 instant f
 classes per CIK). Firms missing from all three (frames drop multi-class filers such as Alphabet and Meta) get the
 company-facts value: all classes reported with the same period end, the end closest to 31 Oct 2022 within 200 days.
 Writes data/mcap_2022_11.csv (ticker, cik, raw_close, shares, source, mcap).
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/mcap.py
+Run: python3 code/mcap.py
 """
 import json, pathlib, time, urllib.request
 import pandas as pd

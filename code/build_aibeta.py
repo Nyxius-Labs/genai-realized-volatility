@@ -7,7 +7,7 @@ AI factors (each run separately):
     botz: BOTZ ETF return, residual on SPY
     f10k: industry- and size-neutral long-short return on pre-ChatGPT 10-K AI exposure (pilot_factor.py)
 Writes data/aibeta.csv: ticker, quarter, factor, b_ai, t_ai, partial_r2, n.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/build_aibeta.py
+Run: python3 code/build_aibeta.py
 """
 import json, pathlib, sys
 import numpy as np, pandas as pd

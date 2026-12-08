@@ -6,7 +6,7 @@ AI factor (two versions):
   FETF: AIQ (Global X AI & Technology ETF) return, residual on SPY over the whole sample.
 For each, by half-year: factor volatility, correlation with SPY, and the mean increase in R^2 when the factor is added to a
 within-month market regression for each stock.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/pilot_factor.py
+Run: python3 code/pilot_factor.py
 """
 import json, pathlib, sys
 import numpy as np, pandas as pd

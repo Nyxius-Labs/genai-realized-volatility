@@ -23,7 +23,7 @@ as do firms that first registered after November 2022 or only filed registration
 Appends rows (added=2) to data/mcap_2022_11_v2.csv and data/tenk_counts_v2.csv. The 10-K rows keep the ticker and
 record the 2022 CIK in `cik` (so the workforce link, which is dated 30 Nov 2022, matches) and the current CIK in
 `cik_now`.
-Run: SEC_UA="$(cat ~/.config/sec_ua)" PYTHONPATH=~/economics/pilots/.pylib python3 code/fix_sample2.py
+Run: SEC_UA="$(cat ~/.config/sec_ua)" python3 code/fix_sample2.py
 """
 import gzip, json, re, sys
 import pandas as pd

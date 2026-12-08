@@ -6,7 +6,7 @@ A full repair needs SEC access (code/fix_sample.py). Offline, this script:
 1. counts $1bn+ firms (by CIK) in data/mcap_2022_11.csv with no pre-period 10-K row, and why;
 2. adds the dropped firms whose cached submissions file gives an SIC code to the workforce-exposure sample (the workforce
    measure needs no 10-K text), and reruns the main workforce estimates on the enlarged sample.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/coverage_check.py
+Run: python3 code/coverage_check.py
 Writes output/coverage_check.csv and output/coverage_check.json.
 """
 import json, pathlib, sys

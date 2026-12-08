@@ -3,7 +3,7 @@
 Reaction day = next trading day after the Item 2.02 8-K (Nvidia reports after the close). The 8 Aug 2022 preliminary
 announcement is dropped. Compares |SPY| and the slope of the market (and of non-tech stocks) on Nvidia's own move,
 before and after 1 Dec 2022, with FOMC days as a benchmark.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/pilot_nvda.py
+Run: python3 code/pilot_nvda.py
 """
 import pathlib
 import numpy as np, pandas as pd

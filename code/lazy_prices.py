@@ -1,5 +1,5 @@
 """Lazy prices before vs after ChatGPT. Follows docs/plan_lazy_prices.md.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/lazy_prices.py [10-K|both]
+Run: python3 code/lazy_prices.py [10-K|both]
 """
 import gzip, json, pathlib, sys
 import numpy as np, pandas as pd

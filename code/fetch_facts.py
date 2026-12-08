@@ -4,7 +4,7 @@ For each sample CIK: us-gaap NetIncomeLoss (fallback ProfitLoss), Assets. Keeps 
 filing that reported them), so each 10-K/10-Q gets its own period's net income (the value with the latest period end
 and, for 10-Qs, a ~3-month duration; for 10-Ks a ~12-month duration) and total assets.
 Writes data/filing_facts.csv (accession, cik, form, end, ni, assets, ni_prev_year).
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/fetch_facts.py
+Run: python3 code/fetch_facts.py
 """
 import gzip, json, pathlib, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor

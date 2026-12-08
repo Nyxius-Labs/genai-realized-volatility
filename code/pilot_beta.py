@@ -7,7 +7,7 @@ Monthly within-month betas of each stock on four market proxies:
   ff  : Fama-French value-weighted market excess return (ends Sep 2026)
 DiD of beta on workforce exposure x {Dec 2022-Nov 2024, Dec 2024-Nov 2026}, window Dec 2020-Nov 2026, firm + SIC2-month +
 size-month FE, SE by firm. Also by sector splits.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/pilot_beta.py
+Run: python3 code/pilot_beta.py
 """
 import json, pathlib, sys
 import numpy as np, pandas as pd

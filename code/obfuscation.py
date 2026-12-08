@@ -1,5 +1,5 @@
 """Bad news and filing length before vs after ChatGPT. Follows docs/plan_obfuscation.md.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/obfuscation.py
+Run: python3 code/obfuscation.py
 """
 import gzip, json, pathlib, re, sys
 import numpy as np, pandas as pd

@@ -3,7 +3,7 @@
 Keeps 10-K, 10-Q (and amendments flagged) and 8-K. For each filing: form, filing date, acceptance time, report date,
 accession, primary document, size in bytes, 8-K items.
 Writes data/filings.csv. Reads the SEC contact User-Agent from ~/.config/sec_ua.
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/fetch_filings.py
+Run: python3 code/fetch_filings.py
 """
 import csv, json, pathlib, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor

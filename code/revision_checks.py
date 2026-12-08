@@ -17,7 +17,7 @@ None of these is in the original analysis plan; all were run after every result 
    industry effects), and the within-SIC2 correlation of the two measures.
 6. Workforce-unmatched firms: do they trend differently before the release? (all 1,678 firms, unmatched x post).
 
-Run: PYTHONPATH=~/economics/pilots/.pylib python3 code/revision_checks.py
+Run: python3 code/revision_checks.py
 Writes output/revision_checks.csv and output/revision_numbers.json.
 """
 import json, pathlib, sys
