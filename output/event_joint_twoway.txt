@@ -1,4 +1,4 @@
-Joint Wald tests on event-study half-year coefficients (lrv), repaired sample, computed 2026-12-08 (inline script in audit; same design as rigor_checks.round2)
+Joint Wald tests on event-study half-year coefficients (lrv), repaired sample, computed 2026-12-08 (inline script; same design as robustness_checks.round2)
 measure   cluster        set   chi2  df  p
 workforce firm           pre   33.0  6   1.1e-05
 workforce firm           post  13.8  8   0.087

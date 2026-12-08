@@ -130,7 +130,7 @@ def table_main(M):
     mac("whi", pct(getw("lrv", "within SIC2").b + 1.96 * getw("lrv", "within SIC2").se))
     mac("wlo", pct(getw("lrv", "within SIC2").b - 1.96 * getw("lrv", "within SIC2").se))
     # robustness table: total and idiosyncratic volatility, both exposures (rows from the revision marked in the note)
-    RC = pd.read_csv(OUT / "rigor_checks.csv")
+    RC = pd.read_csv(OUT / "robustness_checks.csv")
     getr = lambda blk, ex, y, sp: RC[(RC.block == blk) & (RC.exposure == ex) & (RC.y == y) & (RC.spec == sp)].iloc[0]
     specs = [("Baseline", ("did", "Main"), ("did", "within SIC2")),
              ("SE clustered by firm and month", ("rc", "cluster", "main firm+month"), ("rc", "cluster", "main firm+month")),
@@ -194,7 +194,7 @@ def table_main(M):
             for sp, k in [("ge10bn", "big"), ("lt10bn", "small"), ("w_cap no top10", "capxten"), ("w_cap no top20", "capxtw")]:
                 r = getr("size", ex, "lrv", f"{win} {sp}"); kk = f"{nm}{k}{wl}"
                 mac(kk, pct(r.b)); mac(kk + "se", pct(r.se)); mac(kk + "hi", pct(r.b + 1.96 * r.se)); mac(kk + "lo", pct(r.b - 1.96 * r.se))
-    rj = json.loads((OUT / "rigor_numbers.json").read_text())
+    rj = json.loads((OUT / "robustness_numbers.json").read_text())
     for ex in ["10k", "wf"]:
         for nm in ["pre", "post"]:
             for cn, cs in [("", ""), ("_tw", "tw")]:
@@ -241,8 +241,8 @@ def fig_events():
 
 
 def table_beta():
-    """Betas on four market proxies and their differences (rigor_checks.py), both exposures, two post periods."""
-    RC = pd.read_csv(OUT / "rigor_checks.csv")
+    """Betas on four market proxies and their differences (robustness_checks.py), both exposures, two post periods."""
+    RC = pd.read_csv(OUT / "robustness_checks.csv")
     g = lambda ex, y, sp: RC[(RC.block == "beta") & (RC.exposure == ex) & (RC.y == y) & (RC.spec == sp)].iloc[0]
     labs = [("spy", "S\\&P 500, cap-weighted (SPY)"), ("ff", "US market, value-weighted (Fama--French)"),
             ("rsp", "S\\&P 500, equal-weighted (RSP)"), ("ew", "Sample firms, equal-weighted"),
@@ -280,8 +280,8 @@ def table_beta():
 
 
 def table_quint():
-    RC = pd.read_csv(OUT / "rigor_checks.csv"); Q = RC[RC.block == "quintile"]
-    js = json.loads((OUT / "rigor_numbers.json").read_text())
+    RC = pd.read_csv(OUT / "robustness_checks.csv"); Q = RC[RC.block == "quintile"]
+    js = json.loads((OUT / "robustness_numbers.json").read_text())
     lines = []
     for q in [2, 3, 4, 5]:
         c = []
@@ -305,7 +305,7 @@ def table_quint():
 def other_tests():
     rows = []
     js = json.loads((OUT / "numbers.json").read_text())
-    rj = json.loads((OUT / "rigor_numbers.json").read_text())
+    rj = json.loads((OUT / "robustness_numbers.json").read_text())
     rows.append(("Stress", "Extra move on days with VIX $\\ge$ 30, after vs before (pp)", js["st_int"], js["st_int_se"], "{:.3f}"))
     rows.append(("Stress", "\\quad same, before-period from Dec 2020", *rj["hvint_pre from Dec 2020"][:2], "{:.3f}"))
     rows.append(("Stress", "Extra move per pp of market move, after vs before (pp)", js["spy_int"], js["spy_int_se"], "{:.3f}"))
@@ -372,7 +372,7 @@ def other_tests():
     mac("rewb", rr.loc["x", "b"], "{:.4f}"); mac("rewse", rr.loc["x", "se"], "{:.4f}"); mac("rewmean", d.chg.mean(), "{:.3f}")
     mac("npairs", f"{len(S):,}", None); mac("nrew", f"{n:,}", None)
     mac("npairsk", f"{(S.form == '10-K').sum():,}", None); mac("npairsq", f"{(S.form == '10-Q').sum():,}", None)
-    rj2 = json.loads((OUT / "rigor_numbers.json").read_text())
+    rj2 = json.loads((OUT / "robustness_numbers.json").read_text())
     for ex, nm in [("10k", "ten"), ("wf", "w")]:
         for y, yl in [("lrv", "vol"), ("beta", "beta")]:
             fd = rj2[f"fake_{ex}_{y}"]; sc = 100 if y == "lrv" else 1; fm = "{:.1f}" if y == "lrv" else "{:.3f}"
@@ -471,7 +471,7 @@ def bh():
 
 
 def revision():
-    """Post-hoc checks of 2026-12-08 (code/revision_checks.py; docs/amendment_2026-12-08_review.md)."""
+    """Post-hoc checks of 2026-12-08 (code/revision_checks.py; docs/amendment_2026-12-08_additions.md)."""
     T = pd.read_csv(OUT / "revision_checks.csv")
     rj = json.loads((OUT / "revision_numbers.json").read_text())
     g = lambda bl, y, sp: T[(T.block == bl) & (T.y == y) & (T.spec == sp)].iloc[0]
@@ -520,7 +520,7 @@ def revision():
         r = g("unmatched", "lrv", sp); mac(k, pct(r.b)); mac(k + "se", pct(r.se))
     # p-values for the BIG.AI table rows (raw, firm-clustered, two-sided)
     from scipy import stats
-    R = pd.read_csv(OUT / "rigor_checks.csv")
+    R = pd.read_csv(OUT / "robustness_checks.csv")
     for bl, sp, k in [("grain", "none", "pgrainnone"), ("grain", "SIC1", "pgrainone"), ("grain", "SIC2", "pgraintwo"),
                       ("grain", "SIC3", "pgrainthree"), ("cluster", "ext firm", "pext"), ("size", "ext ge10bn", "pbigext"),
                       ("weighted", "ext w_cap", "pcapext"), ("size", "ext w_cap no top20", "pcapxtwext")]:

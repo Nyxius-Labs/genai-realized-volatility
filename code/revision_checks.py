@@ -1,4 +1,4 @@
-"""Post-hoc checks added on 2026-12-08 in answer to the BIG.AI review comments (see docs/amendment_2026-12-08_review.md).
+"""Post-hoc checks added on 2026-12-08 in answer to the BIG.AI review comments (see docs/amendment_2026-12-08_additions.md).
 None of these is in the original analysis plan; all were run after every result in the paper had been seen.
 
 1. Volatility split against the equal-weighted index: monthly systematic and idiosyncratic volatility of each firm
@@ -26,7 +26,7 @@ from scipy import stats
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import analysis as A
 import pilot_beta as PB
-import rigor_checks as RC
+import robustness_checks as RC
 
 ROOT = A.ROOT
 OUT = ROOT / "output"

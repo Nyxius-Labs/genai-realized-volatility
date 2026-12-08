@@ -9,8 +9,8 @@
 7. All four named AI days from the plan, in standard deviations from the mean daily slope.
 8. corr(SPY, RSP) by year; year-on-year change in firm volatility (the "typical change" benchmark).
 
-Run: python3 code/rigor_checks.py
-Writes output/rigor_checks.csv (one row per estimate) and output/rigor_numbers.json.
+Run: python3 code/robustness_checks.py
+Writes output/robustness_checks.csv (one row per estimate) and output/robustness_numbers.json.
 """
 import json, pathlib, sys
 import numpy as np, pandas as pd
@@ -200,7 +200,7 @@ def fake_dates(M):
 
 
 def round2(f, M):
-    """Round-2 audit checks: cap-weighted DiD, joint pre-trend tests, workforce pre-volatility control,
+    """Round-2 checks: cap-weighted DiD, joint pre-trend tests, workforce pre-volatility control,
     and whether the SPY - RSP beta gap is predicted by unchanged pre-release loadings."""
     from scipy import stats
     # 1. weighted DiD (market-cap and sqrt market-cap weights)
@@ -311,24 +311,24 @@ def main():
     betas(f)
     T = pd.DataFrame(ROWS)
     T["mde80"] = 2.80 * T.se
-    T.to_csv(OUT / "rigor_checks.csv", index=False)
-    (OUT / "rigor_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
+    T.to_csv(OUT / "robustness_checks.csv", index=False)
+    (OUT / "robustness_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
     print(json.dumps(NUM, indent=1, default=float))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "round2":  # append round-2 rows to rigor_checks.csv
-        NUM.update(json.loads((OUT / "rigor_numbers.json").read_text()))
+    if len(sys.argv) > 1 and sys.argv[1] == "round2":  # append round-2 rows to robustness_checks.csv
+        NUM.update(json.loads((OUT / "robustness_numbers.json").read_text()))
         f_, M_ = panel(); round2(f_, M_)
-        T0 = pd.read_csv(OUT / "rigor_checks.csv"); T0 = T0[~T0.block.isin(["weighted", "prevol", "fixedload", "size"])]
+        T0 = pd.read_csv(OUT / "robustness_checks.csv"); T0 = T0[~T0.block.isin(["weighted", "prevol", "fixedload", "size"])]
         T = pd.DataFrame(ROWS); T["mde80"] = 2.80 * T.se
-        pd.concat([T0, T], ignore_index=True).to_csv(OUT / "rigor_checks.csv", index=False)
-        (OUT / "rigor_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
+        pd.concat([T0, T], ignore_index=True).to_csv(OUT / "robustness_checks.csv", index=False)
+        (OUT / "robustness_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
     elif len(sys.argv) > 1 and sys.argv[1] == "fake":
-        NUM.update(json.loads((OUT / "rigor_numbers.json").read_text())); fake_dates(panel()[1])
-        (OUT / "rigor_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
+        NUM.update(json.loads((OUT / "robustness_numbers.json").read_text())); fake_dates(panel()[1])
+        (OUT / "robustness_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
     elif len(sys.argv) > 1 and sys.argv[1] == "stress":  # rerun only the stress block and merge into the json
-        NUM.update(json.loads((OUT / "rigor_numbers.json").read_text())); stress()
-        (OUT / "rigor_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
+        NUM.update(json.loads((OUT / "robustness_numbers.json").read_text())); stress()
+        (OUT / "robustness_numbers.json").write_text(json.dumps(NUM, indent=1, default=float))
     else:
         main()

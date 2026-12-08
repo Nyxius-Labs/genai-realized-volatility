@@ -26,7 +26,7 @@ seen when each change was made. All results named here had already been seen whe
    "written before outcomes" claim cannot be verified from git; docs/plan_filings.md was committed with its code on
    4 Dec 2026 and first run on 7 Dec 2026. Not reported: lazy-prices CAPM alphas (printed by the code), filing-length split
    by size, filing-speed continuation slopes, earnings-day placebo and split by form (the main placebo fails). The lazy-prices FF5 alphas and
-   firm-level check were not run. The filing-speed test was first run in the audit; its earnings-window filter had a
+   firm-level check were not run. The filing-speed test was first run in a later pass; its earnings-window filter had a
    sign error (dropped [-1, +3] days instead of [-3, +1]) that was fixed before the reported run.
 8. Sample repair (later on 7 Dec 2026). The plan's sample rule ($1bn+ on 30 Nov 2022 with a 10-K filed Dec 2021 - Nov
    2022) is unchanged; its implementation is corrected. code/fix_sample.py searches each firm's full SEC filing history

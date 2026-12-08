@@ -26,7 +26,7 @@ The bound describes the typical matched, mid-sized firm. It does not cover the l
 
 ## Pre-specification
 
-`docs/analysis_plan.md` was written on 2026-12-04 before any regression was run, in a local git repository (commit 292ccec). It was not filed with an outside registry, and the git history is not published here, so the timestamp cannot be verified from this repository. The workforce-exposure measure, most robustness checks and everything marked post hoc were added after results were seen. `docs/analysis_plan_amendment_2026-12-07.md` and `docs/amendment_2026-12-08_review.md` record every departure and addition, and the original plan is unchanged. `docs/plan_lazy_prices.md` and `docs/plan_obfuscation.md` were committed together with their results, so they carry no pre-specification claim. They refer to scoop-check notes that are not published.
+`docs/analysis_plan.md` was written on 2026-12-04 before any regression was run, in a local git repository (commit 292ccec). It was not filed with an outside registry, and the git history is not published here, so the timestamp cannot be verified from this repository. The workforce-exposure measure, most robustness checks and everything marked post hoc were added after results were seen. `docs/analysis_plan_amendment_2026-12-07.md` and `docs/amendment_2026-12-08_additions.md` record every departure and addition, and the original plan is unchanged. `docs/plan_lazy_prices.md` and `docs/plan_obfuscation.md` were committed together with their results, so they carry no pre-specification claim. They refer to scoop-check notes that are not published.
 
 ## Reproducing
 
@@ -37,7 +37,7 @@ The raw data are not redistributed. Estimates in `output/` and numbers in `paper
 3. SEC filings: `code/fetch_10k.py`, `fix_sample.py`, `fix_sample2.py`, `fetch_docs.py`, `fetch_facts.py` and `fetch_filings.py` need a declared User-Agent in `~/.config/sec_ua` (one line, name and e-mail), as the SEC's fair-access policy requires. Fetching the 10-Ks takes hours.
 4. Workforce exposure: download the firm-level scores from Eisfeldt, Schubert, Zhang and Taska, "Generative AI and Firm Values" (Journal of Finance, 2026), and save as `data/raw/genaiexp_estz_firmscores.csv` (keyed by GVKEY). The GVKEY-CIK link table comes from the `farr` R package (`code/convert_gvkey_cik.py`).
 5. Fama-French daily factors from Kenneth French's data library, and index constituents as in `code/build_panel.py`.
-6. Run order: `build_panel.py`, `fetch_10k.py`, `mcap.py`, `fix_sample.py`, `fix_sample2.py`, `analysis.py`, `pilot_workforce.py`, `pilot_beta.py`, `build_aibeta.py`, `pilot_talk.py`, `lazy_prices.py`, `obfuscation.py`, `rigor_checks.py`, `revision_checks.py`, `paper_exhibits.py`. There is no single entry point.
+6. Run order: `build_panel.py`, `fetch_10k.py`, `mcap.py`, `fix_sample.py`, `fix_sample2.py`, `analysis.py`, `pilot_workforce.py`, `pilot_beta.py`, `build_aibeta.py`, `pilot_talk.py`, `lazy_prices.py`, `obfuscation.py`, `robustness_checks.py`, `revision_checks.py`, `paper_exhibits.py`. There is no single entry point.
 
 `code/paper_exhibits.py` rebuilds `paper/numbers.tex`, the tables and the figures from the files in `output/`. It also imports the analysis modules, which read `data/`.
 

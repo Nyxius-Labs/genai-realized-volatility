@@ -87,15 +87,14 @@ realized volatility of \nfirmsw{} US firms worth at least \$1 billion, through
 November 2026. We have no option data and compare with the published estimate. In a design matched to theirs (post hoc; firm and month effects,
 2021--2024, without their controls or bond sample), realized volatility rose
 \gdrv{} points per standard deviation (s.e.\ \gdrvse), \gdrvpct\% of its mean: a
-real rise, roughly half the implied one (0.36 to 0.52). Within two-digit industries no rise is detected: the estimated change is \wlrv\%
-(95\% interval \wlo\% to \whi\%) over the first two years and \wextlrv\% (\wextlo\%
-to \wexthi\%) through 2026, as is idiosyncratic volatility. Pre-release coefficients are jointly non-zero, so
+significant rise, mostly between industries, roughly half the implied one (point ratios 0.36 to 0.52, no interval). Within two-digit industries no rise is detected: the estimated change is \wlrv\%
+(nominal 95\% interval \wlo\% to \whi\%) over the first two years and \wextlrv\% (\wextlo\%
+to \wexthi\%) through 2026, but pre-release coefficients are jointly non-zero, so the intervals are unreliable and
 the inference rests on a relative-magnitudes check (post hoc): a 7\% rise in the two-year average is excluded (upper 97.5\% bound) only if post-release departures from
-parallel trends stay below \rrbreakseven{} times the largest pre-release swing (\rrbreaksix{} times for a 2.6\% rise). Exposure is also noisy within
-industries and large firms lean positive. Within industries through 2026, systematic
+parallel trends stay below \rrbreakseven{} times the largest pre-release swing (2.2\%), and a 2.6\% rise, the size found without industry effects, only below \rrbreaksix{} times it. Large firms lean positive. Within industries through 2026, systematic
 volatility rose against the cap-weighted S\&P 500, whose make-up changed
-(\rvextlsvol\%, s.e.\ \rvextlsvolse; uncorrected $p=\rvextlsvolp$), but not against an
-equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc): the S\&P 500 result is consistent with a change in the index (no formal test).
+(\rvextlsvol\%, s.e.\ \rvextlsvolse; uncorrected $p=\rvextlsvolp$, not surviving correction), but not against an
+equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc); that fits a change in the index, but the equal-weighted index is built from these same firms and the two estimates are not tested against each other.
 \end{abstract}
 
 % ==================================================================
@@ -112,7 +111,7 @@ and we ask how much of the rise showed up in realized volatility, and where.
 Realized volatility of workforce-exposed firms rose after ChatGPT, by roughly half
 of what option prices implied, mostly between industries. Compared with peers in its own two-digit
 industry, the typical exposed firm shows no detectable rise, in total or in its firm-specific part. For the typical mid-sized firm the evidence does not
-support a premium within an industry because a workforce score is high, although large firms and the middle exposure fifths lean positive, and volatility measured against the
+support a firm-level rise in volatility within an industry because a workforce score is high, although large firms and the middle exposure fifths lean positive, and volatility measured against the
 cap-weighted index may partly reflect the index's own change.
 \end{keyidea}
 
@@ -125,8 +124,7 @@ that filed a 10-K in the year before, with daily returns from January 2019 to
 November 2026; all estimates use the sample after the repair described below. Workforce exposure is the firm-level score released by
 Eisfeldt et al.\ \citep{eisfeldt2026generative}, which combines each firm's 2022
 mix of occupations with occupation ratings of language-model exposure made in 2023
-\citep{eloundou2024gpts}. It matches \nfirmsw{} firms, the analysis sample; the unmatched firms were more volatile and, at a placebo date in
-December 2020 (post hoc), on a different path ($+$\unmplac\%, s.e.\ \unmplacse), so the bound describes matched,
+\citep{eloundou2024gpts}. It matches \nfirmsw{} firms, the analysis sample; the unmatched firms were more volatile and on a different path before the release (post hoc), so the bound describes matched,
 calmer firms. A second measure counts nine AI phrases per word in each firm's last
 pre-release 10-K; the two correlate \correxp{} (\corrmeasind{} within industries), and each is
 scaled to standard deviation one.
@@ -195,7 +193,7 @@ Systematic, against the equal-weighted sample index (post hoc) & \rvextlsvolew{}
 \end{tabularx}
 \captionof{table}{Percent change in volatility per standard deviation of workforce
 exposure, \nfirmsw{} firms. A: December 2020--November 2024, except row 1 (2021--24, Post from January
-2023); B, C: December 2020--November 2026. Firm-clustered errors; $p$ uncorrected. B2 uses 466 firms, B4 1,269; a Benjamini--Hochberg correction \citep{benjamini1995} over the full paper's \bhm{} coefficients keeps only A1 and A2 of the rows shown.\label{tab:main}}
+2023); B, C: December 2020--November 2026. Firm-clustered errors; $p$ uncorrected. a Benjamini--Hochberg correction \citep{benjamini1995} over the full paper's \bhm{} coefficients keeps A2 (A1 was added later, $p<0.001$).\label{tab:main}}
 \end{minipage}\par\medskip
 
 % ==================================================================
