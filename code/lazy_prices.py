@@ -102,7 +102,7 @@ def hac(y, X, lags=6):
 def main():
     measure = sys.argv[2] if len(sys.argv) > 2 else "sim"
     forms = ["10-K", "10-Q"] if (len(sys.argv) > 1 and sys.argv[1] == "both") else ["10-K"]
-    if len(sys.argv) > 3 and sys.argv[3] == "cached":  # reuse output/similarity.csv (rigor audit)
+    if len(sys.argv) > 3 and sys.argv[3] == "cached":  # reuse output/similarity.csv (revision)
         S = pd.read_csv(OUT / "similarity.csv", parse_dates=["fd"]); S = S[S.form.isin(forms)]; f = A.firms()
     else:
         S, f = similarities(forms)

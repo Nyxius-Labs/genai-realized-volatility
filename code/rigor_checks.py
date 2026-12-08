@@ -1,4 +1,4 @@
-"""Checks added in the rigor audit (2026-12-07). Not in the original analysis plan; reported as such in the paper.
+"""Checks added in the revision (2026-12-07). Not in the original analysis plan; reported as such in the paper.
 
 1. Two-way (firm and month) clustered standard errors for the main estimates, main and extended windows.
 2. Industry grain: no industry effects, SIC1, SIC2 (paper), SIC3 x month effects.

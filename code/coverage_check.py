@@ -1,4 +1,4 @@
-"""Offline check of the sample-coverage bug (rigor audit, 2026-12-07).
+"""Offline check of the sample-coverage bug (revision, 2026-12-07).
 
 fetch_10k.py searched only the 'recent' block of each firm's SEC submissions, so frequent filers whose 'recent' block
 starts after Nov 2022 lost their pre-ChatGPT 10-K and were dropped. Some submissions requests failed outright.

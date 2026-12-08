@@ -25,7 +25,7 @@ def events():
     m = E[["ticker", "fd", "accession"]].merge(earn, on="ticker", suffixes=("", "_e"))
     dd = (m.fd_e - m.fd).dt.days
     # dd = earnings 8-K date minus filing date; the plan drops filings with an earnings 8-K from 3 days before to 1 day
-    # after (dd in [-3, 1]). The original code used [-1, 3] (sign reversed); fixed in the rigor audit, 2026-12-07.
+    # after (dd in [-3, 1]). The original code used [-1, 3] (sign reversed); fixed in the revision, 2026-12-07.
     bad = set(m.loc[(dd >= -3) & (dd <= 1), "accession"])
     E["with_earn"] = E.accession.isin(bad)
     hh = E.accepted.str[11:16]

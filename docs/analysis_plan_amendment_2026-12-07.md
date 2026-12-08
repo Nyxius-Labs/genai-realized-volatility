@@ -1,4 +1,4 @@
-# Amendment to docs/analysis_plan.md (written 2026-12-07, during a rigor audit)
+# Amendment to docs/analysis_plan.md (written 2026-12-07, during a revision)
 
 The original plan is unchanged. This note records where the executed analysis departs from it, why, and what had been
 seen when each change was made. All results named here had already been seen when this note was written.

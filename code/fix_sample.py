@@ -1,4 +1,4 @@
-"""Repair the firm sample (rigor audit, 2026-12-07).
+"""Repair the firm sample (revision, 2026-12-07).
 
 Two bugs dropped large firms from the original sample:
 1. fetch_10k.py looked for the pre-ChatGPT 10-K only in submissions["filings"]["recent"], which holds about the last

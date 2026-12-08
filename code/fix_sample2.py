@@ -1,4 +1,4 @@
-"""Second sample repair (rigor audit, 2026-12-07), run after code/fix_sample.py.
+"""Second sample repair (revision, 2026-12-07), run after code/fix_sample.py.
 
 fix_sample.py repaired firms whose pre-release 10-K was on an older submissions page. Its log showed two causes it
 could not fix (diagnosis in output/fix_sample2_diagnosis.csv):

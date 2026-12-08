@@ -22,7 +22,7 @@ def say(*a):
 
 
 # ---------------------------------------------------------------- firms
-SAMPLE_V = "_v2"  # rigor audit: repaired sample (code/fix_sample.py, code/fix_sample2.py); "" = original files
+SAMPLE_V = "_v2"  # revision: repaired sample (code/fix_sample.py, code/fix_sample2.py); "" = original files
 
 
 def firms():
@@ -39,7 +39,7 @@ def firms():
     mc = pd.read_csv(ROOT / f"data/mcap_2022_11{SAMPLE_V}.csv").drop_duplicates("ticker").set_index("ticker").mcap
     f["mcap_2022_11"] = mc.reindex(f.index)
     f = f[f.mcap_2022_11 >= 1e9]
-    if SAMPLE_V:  # rigor audit: one row per company (e.g. UHAL and UHAL-B share CIK 4457); keep the larger listing
+    if SAMPLE_V:  # revision: one row per company (e.g. UHAL and UHAL-B share CIK 4457); keep the larger listing
         f = f.sort_values("mcap_2022_11", ascending=False)
         f = f[~f.cik.duplicated()].sort_index()
     f["sic2"] = f.sic.fillna("").str[:2]

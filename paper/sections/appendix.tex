@@ -16,10 +16,10 @@
 
 \paragraph{Placebo release dates.} I move the release to each month from January 2020 to December 2021 and estimate equation~\eqref{eq:did} on the twelve months either side (ending no later than November 2022). If the design and its standard errors are sound, the 24 estimates should scatter about as widely as their standard errors and about 5\% should be significant. For workforce exposure and total volatility they do: the standard deviation of the estimates is \fakewvolsd\%, the average standard error \fakewvolse\%, and \fakewvolrej\% are significant. For 10-K exposure they do not: the estimates have a standard deviation of \faketenvolsd\% against an average standard error of \faketenvolse\%, and \faketenvolrej\% are significant. For betas the shares are \faketenbetarej\% (10-K) and \fakewbetarej\% (workforce). The windows overlap, are shorter than the main window and include 2020, so these are rough checks, but they show that the 10-K comparison carries slow-moving differences that firm-clustered standard errors do not capture.
 
-\section{Post-hoc checks added after a referee report (8 December 2026)}
+\section{Post-hoc checks added after review comments (8 December 2026)}
 \label{app:revision}
 
-All checks in this section were specified after every other result in the paper had been seen (docs/amendment\_2026-12-08\_referee.md; code/revision\_checks.py). Workforce exposure, log volatility, firm-clustered standard errors unless stated.
+All checks in this section were specified after every other result in the paper had been seen (docs/amendment\_2026-12-08\_review.md; code/revision\_checks.py). Workforce exposure, log volatility, firm-clustered standard errors unless stated.
 
 \paragraph{Volatility split against equal-weighted indexes.} Re-running the monthly split against the equal-weighted mean return of the sample firms, systematic volatility within two-digit industries through November 2026 changes by \rvextlsvolew\% (s.e.\ \rvextlsvolewse), against \rvextlsvol\% (s.e.\ \rvextlsvolse) with the S\&P 500 and \rvextlsvolrsp\% (s.e.\ \rvextlsvolrspse) with the equal-weighted S\&P 500. Idiosyncratic volatility is \rvextlivol\% (s.e.\ \rvextlivolse) against the S\&P 500 and \rvextlivolew\% (s.e.\ \rvextlivolewse) against the equal-weighted index. Without industry effects, over the first two years, both parts rise (idiosyncratic \rvrawlivol\%, s.e.\ \rvrawlivolse; systematic against the equal-weighted index \rvrawlsvolew\%, s.e.\ \rvrawlsvolewse).
 

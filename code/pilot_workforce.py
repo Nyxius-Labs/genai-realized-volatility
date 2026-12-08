@@ -24,7 +24,7 @@ def workforce(f):
     m = e.merge(L[["gvkey", "cik"]], on="gvkey").drop_duplicates("cik")
     m["cik"] = m.cik.astype(int)
     x = f.reset_index()[["ticker", "cik"]].merge(m, on="cik", how="inner").drop_duplicates("ticker").set_index("ticker")
-    if "cik_now" in f:  # rigor audit: reorganized firms whose new CIK was already the active link on 30 Nov 2022
+    if "cik_now" in f:  # revision: reorganized firms whose new CIK was already the active link on 30 Nov 2022
         g = f[~f.index.isin(x.index) & f.cik_now.notna()].reset_index()[["ticker", "cik_now"]]
         g["cik"] = g.cik_now.astype(int)
         y = g[["ticker", "cik"]].merge(m, on="cik", how="inner").drop_duplicates("ticker").set_index("ticker")

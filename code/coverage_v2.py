@@ -1,4 +1,4 @@
-"""Coverage of the repaired sample (rigor audit, 2026-12-07).
+"""Coverage of the repaired sample (revision, 2026-12-07).
 
 After code/fix_sample.py and code/fix_sample2.py, count the $1bn+ registrants (by current CIK) that still have no
 pre-release 10-K and say why, using output/fix_sample2_diagnosis.csv and the cached submissions; and measure how much

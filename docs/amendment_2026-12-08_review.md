@@ -1,7 +1,7 @@
-# Amendment, 2026-12-08: post-hoc analyses added after the BIG.AI referee report
+# Amendment, 2026-12-08: post-hoc analyses added after the BIG.AI review comments
 
 The original plan (docs/analysis_plan.md) and the first amendment (docs/analysis_plan_amendment_2026-12-07.md) are
-unchanged. This note records analyses added on 2026-12-08 in answer to a referee report on the BIG.AI@MIT extended
+unchanged. This note records analyses added on 2026-12-08 in answer to a review comments on the BIG.AI@MIT extended
 abstract. **All are post hoc.** Every result in the paper and the abstract, including all estimates named below as
 "existing", had been seen before any of these were specified. Code: code/revision_checks.py (outputs
 output/revision_checks.csv, output/revision_numbers.json); macros added to paper/numbers.tex by

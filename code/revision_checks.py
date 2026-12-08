@@ -1,4 +1,4 @@
-"""Post-hoc checks added on 2026-12-08 in answer to the BIG.AI referee report (see docs/amendment_2026-12-08_referee.md).
+"""Post-hoc checks added on 2026-12-08 in answer to the BIG.AI review comments (see docs/amendment_2026-12-08_review.md).
 None of these is in the original analysis plan; all were run after every result in the paper had been seen.
 
 1. Volatility split against the equal-weighted index: monthly systematic and idiosyncratic volatility of each firm

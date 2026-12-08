@@ -1,8 +1,7 @@
 % ==================================================================
 % GENERATIVE AI AND THE REALIZED RISK OF EXPOSED STOCKS
 % BIG.AI@MIT 2027 extended abstract.
-% Compile with tectonic main.tex. numbers.tex is a copy of ../paper/numbers.tex;
-% figures are plotted from the CSV copies in data/.
+% Compile with tectonic main.tex. Figures are plotted from the CSV copies in data/.
 % ==================================================================
 
 \documentclass[10pt]{article}
@@ -82,21 +81,21 @@
 \begin{abstract}
 After ChatGPT's release in November 2022, at-the-money implied volatility rose
 by about 2.1 points, 7\% of its mean, per standard deviation of workforce exposure
-to generative AI \citep{gandhi2026equity}. Implied volatility can exceed later realized volatility
+to generative AI \citep[Table~7]{gandhi2026equity}. Implied volatility can exceed later realized volatility
 by a variance risk premium \citep{carr2009variance}, so we ask how much of the rise appeared in the
 realized volatility of \nfirmsw{} US firms worth at least \$1 billion, through
 November 2026. We have no option data and compare with the published estimate. In a design matched to theirs (post hoc; firm and month effects,
 2021--2024, without their controls or bond sample), realized volatility rose
 \gdrv{} points per standard deviation (s.e.\ \gdrvse), \gdrvpct\% of its mean: a
-real rise, but about half the implied one. Within two-digit industries no rise is detected: the estimated change is \wlrv\%
+real rise, roughly half the implied one (0.36 to 0.52). Within two-digit industries no rise is detected: the estimated change is \wlrv\%
 (95\% interval \wlo\% to \whi\%) over the first two years and \wextlrv\% (\wextlo\%
 to \wexthi\%) through 2026, as is idiosyncratic volatility. Pre-release coefficients are jointly non-zero, so
-the inference rests on a relative-magnitudes check (post hoc): a 7\% rise in the two-year average is excluded (upper 97.5\% bound) unless post-release departures from
-parallel trends exceed \rrbreakseven{} times the largest pre-release swing. The exposure measure is also noisy within
+the inference rests on a relative-magnitudes check (post hoc): a 7\% rise in the two-year average is excluded (upper 97.5\% bound) only if post-release departures from
+parallel trends stay below \rrbreakseven{} times the largest pre-release swing (\rrbreaksix{} times for a 2.6\% rise). Exposure is also noisy within
 industries and large firms lean positive. Within industries through 2026, systematic
 volatility rose against the cap-weighted S\&P 500, whose make-up changed
 (\rvextlsvol\%, s.e.\ \rvextlsvolse; uncorrected $p=\rvextlsvolp$), but not against an
-equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc): the S\&P 500 result looks like a change in the index (no formal test).
+equal-weighted index (\rvextlsvolew\%, s.e.\ \rvextlsvolewse; post hoc): the S\&P 500 result is consistent with a change in the index (no formal test).
 \end{abstract}
 
 % ==================================================================
@@ -107,14 +106,14 @@ Theory says uncertainty about a new technology should make exposed stocks more
 volatile, first in their own news and later in how much they move with the market
 \citep{pastor2009technological}, and option prices after ChatGPT rose more for exposed firms
 \citep{gandhi2026equity}. Implied volatility can differ from later realized volatility by the variance risk premium \citep{carr2009variance},
-and it feeds hedging budgets and risk limits; we ask how much of the rise showed up in realized volatility, and where.
+and we ask how much of the rise showed up in realized volatility, and where.
 
 \begin{keyidea}
-Realized volatility of workforce-exposed firms rose after ChatGPT, by about half
+Realized volatility of workforce-exposed firms rose after ChatGPT, by roughly half
 of what option prices implied, mostly between industries. Compared with peers in its own two-digit
-industry, the typical exposed firm shows no detectable rise, in total or in its firm-specific part. The evidence does not
-support a firm-level premium within an industry because a workforce score is high, and volatility measured against the
-cap-weighted index partly reflects the index's own change.
+industry, the typical exposed firm shows no detectable rise, in total or in its firm-specific part. For the typical mid-sized firm the evidence does not
+support a premium within an industry because a workforce score is high, although large firms and the middle exposure fifths lean positive, and volatility measured against the
+cap-weighted index may partly reflect the index's own change.
 \end{keyidea}
 
 % ==================================================================
@@ -133,7 +132,7 @@ pre-release 10-K; the two correlate \correxp{} (\corrmeasind{} within industries
 scaled to standard deviation one.
 
 For firm $i$ in month $m$ we compute log volatility from daily returns, split by a monthly regression on the S\&P 500 into systematic ($|\beta|$ times market
-volatility) and idiosyncratic (residual) parts \citep{campbell2001}, and estimate
+volatility) and idiosyncratic (residual) parts, following the idea of \citet{campbell2001}, and estimate
 \[
 \log\sigma_{im} = a_i + d_{s(i),m} + g_{q(i),m} + b\, E_i \times \text{Post}_m + e_{im},
 \]
@@ -161,10 +160,10 @@ the workforce measure and most checks (marked post hoc) were added after results
 
 The options estimate comes from bond-issuing firms, January 2021 to December 2024,
 with firm and month effects, controls and no industry-by-month effects. In that
-design (post hoc; no bond sample or firm and bond controls), realized volatility rose
-\gdlrv\% per standard deviation (s.e.\ \gdlrvse), or \gdrv{} points on a mean of
-\gdmeanrv\% (\gdrvpct\% of the mean). Against 2.1 points and 7\%, that is about half
-of the implied rise (\gdrvpct/7.0 = 0.46 and \gdrv/2.1 = 0.52), a rough ratio since the two
+design (post hoc; no bond sample or controls), realized volatility rose
+\gdlrv\% per standard deviation in logs (s.e.\ \gdlrvse) and \gdrv{} points in levels on a mean of
+\gdmeanrv\% (\gdrvpct\% of the mean). Against 2.1 points and 7\%, that is roughly half
+of the implied rise (\gdrvpct/7.0 = 0.46 and \gdrv/2.1 = 0.52, or 0.36 from the log estimate), a rough ratio since the two
 studies standardize exposure in different samples. Table~\ref{tab:main}
 then adds industry effects. The estimate falls as the industry cells get finer, to
 zero within two-digit industries, also in the options study's window
@@ -196,7 +195,7 @@ Systematic, against the equal-weighted sample index (post hoc) & \rvextlsvolew{}
 \end{tabularx}
 \captionof{table}{Percent change in volatility per standard deviation of workforce
 exposure, \nfirmsw{} firms. A: December 2020--November 2024, except row 1 (2021--24, Post from January
-2023); B, C: December 2020--November 2026. Firm-clustered errors; $p$ uncorrected. B2 uses 466 firms, B4 1,269; after a Benjamini--Hochberg correction \citep{benjamini1995} over the full paper's \bhm{} coefficients only A1 and A2 remain.\label{tab:main}}
+2023); B, C: December 2020--November 2026. Firm-clustered errors; $p$ uncorrected. B2 uses 466 firms, B4 1,269; a Benjamini--Hochberg correction \citep{benjamini1995} over the full paper's \bhm{} coefficients keeps only A1 and A2 of the rows shown.\label{tab:main}}
 \end{minipage}\par\medskip
 
 % ==================================================================
@@ -214,8 +213,7 @@ and \faketenvolrej\% of placebo dates give a significant estimate.
 the headline, the six pre-release coefficients are jointly non-zero ($p\jtprep$),
 also by wild-cluster bootstrap by firm ($p\jtprewf$) and by month ($p\jtprewm$, all
 post hoc). Parallel trends fail as two dips, not a drift, and the largest single half-year swing (\rrmzero\%) is of the order of the design's 80\%-power effect
-(\wmde\%, for a two-year average), so the bound is only as tight as the check below allows. Placebo dates in 2020--21 find nothing (0 of 24), likely
-because each averages 12 months. After the release the
+(\wmde\%, for a two-year average), so the bound is only as tight as the check below allows. After the release the
 coefficients lean negative but are not jointly non-zero ($p\jtpostp$; wild bootstrap
 $p\jtpostwf$, $p\jtpostwm$). A relative-magnitudes check in the
 spirit of Rambachan and Roth \citep{rambachan2023more} (post hoc and simplified: identified set plus
@@ -230,7 +228,7 @@ would produce. Instrumenting workforce exposure with the 10-K measure within
 industries (post hoc; first stage \ivmainfs, s.e.\ \ivmainfsse, $F=\ivmainF$) gives
 \ivmain\% (s.e.\ \ivmainse) over two years, excluding 7\% only narrowly (upper end
 \ivmainhi\%), and \ivext\% (s.e.\ \ivextse) through 2026, which does not; the
-instrument has its own pre-trend. The bound is
+instrument has its own pre-trend. Without industry effects the IV is $-$2.3\% (s.e.\ 1.9) against an OLS of \wgrainnone\%, so attenuation alone does not explain the fall. The bound is
 on a coefficient noise may have pulled toward zero. A
 non-linear pattern also remains: firms in the
 third and fourth fifths of exposure rose
@@ -290,10 +288,9 @@ Idiosyncratic volatility is flat within industries (Panel C) but rose
 against the S\&P 500 but \rvextlsvolew\% (s.e.\ \rvextlsvolewse) against the
 equal-weighted index of sample firms (post hoc). In 2025--26 exposed firms' betas rose relative to
 the equal-weighted S\&P 500 by \betadiff{} per standard deviation (s.e.\ \betadiffse), not significant. A few very large AI-linked firms came to dominate the cap-weighted index; the daily correlation of
-the two indexes fell from \corrnineteen{} in 2019 to \corrtwentysix{} in 2026
-(\corrtwentyfive{} in 2025).
-Exposed firms already leaned toward them; holding their pre-release loadings fixed, the index change alone predicts a beta gap of \wsyndiff{} (s.e.\
-\wsyndiffse), \gapdiff{} more than the \betadiff{} observed. We read the S\&P 500 result as a change in the index (no formal test).
+the two indexes fell from \corrnineteen{} in 2019 to \corrtwentysix{} in 2026.
+Holding exposed firms' pre-release loadings fixed, the index change alone predicts a beta gap of \wsyndiff{} (s.e.\
+\wsyndiffse), \gapdiff{} more than the \betadiff{} observed. The equal-weighted index is built from the sample firms and may absorb part of the exposure effect, and the two estimates are not tested against each other.
 
 % ==================================================================
 \section{What firms and investors can take from this}\label{sec:take}
@@ -301,7 +298,7 @@ Exposed firms already leaned toward them; holding their pre-release loadings fix
 
 A larger implied than realized rise fits a higher variance risk
 premium \citep{carr2009variance}: options may have priced disliked risk rather than
-mispredicted it. Or the risk has yet to arrive \citep{brynjolfsson2021productivity}, or the
+mispredicted it. Or the risk has not yet arrived, or the
 samples differ; telling these apart needs implied and realized volatility for the same firms. The bound covers the typical matched firm within two-digit
 industries, not the largest firms, exposed market value or differences between
 industries; it has a failed pre-trend test, may be attenuated, and comes from a sample without foreign filers,
@@ -317,7 +314,6 @@ three multi-class firms or delisted firms.
 \bibitem{benjamini1995} Y.~Benjamini and Y.~Hochberg. Controlling the false discovery rate: A practical and powerful approach to multiple testing. \emph{J.\ R.\ Stat.\ Soc.\ B}, 57(1):289--300, 1995.
 \bibitem{rambachan2023more} A.~Rambachan and J.~Roth. A more credible approach to parallel trends. \emph{Rev.\ Econ.\ Stud.}, 90(5):2555--2591, 2023.
 \bibitem{carr2009variance} P.~Carr and L.~Wu. Variance risk premiums. \emph{Rev.\ Financ.\ Stud.}, 22(3):1311--1341, 2009.
-\bibitem{brynjolfsson2021productivity} E.~Brynjolfsson, D.~Rock and C.~Syverson. The productivity J-curve: How intangibles complement general purpose technologies. \emph{AEJ: Macro.}, 13(1):333--372, 2021.
 \end{thebibliography}
 }
 

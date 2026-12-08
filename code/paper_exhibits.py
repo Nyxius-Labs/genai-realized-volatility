@@ -129,7 +129,7 @@ def table_main(M):
     mac("tenlo", pct(get10("lrv", "Main").b - 1.96 * get10("lrv", "Main").se))
     mac("whi", pct(getw("lrv", "within SIC2").b + 1.96 * getw("lrv", "within SIC2").se))
     mac("wlo", pct(getw("lrv", "within SIC2").b - 1.96 * getw("lrv", "within SIC2").se))
-    # robustness table: total and idiosyncratic volatility, both exposures (rows from the rigor audit marked in the note)
+    # robustness table: total and idiosyncratic volatility, both exposures (rows from the revision marked in the note)
     RC = pd.read_csv(OUT / "rigor_checks.csv")
     getr = lambda blk, ex, y, sp: RC[(RC.block == blk) & (RC.exposure == ex) & (RC.y == y) & (RC.spec == sp)].iloc[0]
     specs = [("Baseline", ("did", "Main"), ("did", "within SIC2")),
@@ -471,7 +471,7 @@ def bh():
 
 
 def revision():
-    """Post-hoc checks of 2026-12-08 (code/revision_checks.py; docs/amendment_2026-12-08_referee.md)."""
+    """Post-hoc checks of 2026-12-08 (code/revision_checks.py; docs/amendment_2026-12-08_review.md)."""
     T = pd.read_csv(OUT / "revision_checks.csv")
     rj = json.loads((OUT / "revision_numbers.json").read_text())
     g = lambda bl, y, sp: T[(T.block == bl) & (T.y == y) & (T.spec == sp)].iloc[0]
