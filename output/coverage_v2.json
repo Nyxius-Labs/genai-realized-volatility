@@ -1,0 +1,20 @@
+{
+ "big_ciks": 1870,
+ "with_pre": 1678,
+ "missing": 192,
+ "missing_by_reason": {
+  "foreign filer (20-F/40-F)": 160,
+  "no 10-K filed in window (new registrant, spin-off or fiscal-year timing)": 16,
+  "current CIK belongs to a later merger or de-SPAC (2022 firm differs)": 16
+ },
+ "firms_original": 1615,
+ "firms_repaired": 1678,
+ "firms_added": 64,
+ "added_top": "GOOG, XOM, WMT, JPM, PG, META, BAC, ACN, WFC, VZ, CRM, MS, T, NFLX, GS, BLK, C, NOW, PGR, USB, ABNB, SNOW, ANET, APO, DELL",
+ "added_mcap_tn": 5.898130968989381,
+ "sample_mcap_tn": 40.834935949441046,
+ "missing_nonforeign": 32,
+ "missing_nonforeign_list": "FLUT, VFS, CRBG, SKYD, RGLD, TKO, OSK, BLCO, ACDC, SUPN, FG, ESAB, LION, ECX, VNOM, RXO, AIIO, TE, EMBC, MOB, PRME, ALVO, DCX, CMP, FUFU, MBLY, LVWR, BULL, LANV, GRNT, BHVN, GCL",
+ "no_mcap_multiclass_examples": "V, BRK-A/BRK-B, COKE",
+ "wf_firms": 1289
+}

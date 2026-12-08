@@ -1,0 +1,36 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Firms and returns}
+
+The sample starts from every common stock listed on the NYSE, NYSE American or Nasdaq at the end of November 2026. I keep firms worth at least \$1 billion on 30 November 2022 for which I found a 10-K filed in the year before ChatGPT's release (1 December 2021 to 29 November 2022). Market value is the price actually traded that day times shares outstanding from SEC filings. Daily returns, adjusted for splits and dividends, run from January 2019 to November 2026. Industries are two-digit SIC codes from the SEC. The final sample has \nfirms{} firms in \nind{} industries. Table~\ref{tab:sample} describes it.
+
+The first version of this sample was incomplete, and the version used here repairs it. The code that located each firm's 10-K searched only the SEC's list of a firm's most recent filings, which for firms that file often (Alphabet, Walmart, Salesforce, Netflix) starts after November 2022; some other requests failed and were not retried (JPMorgan, Meta, Bank of America); and firms that later moved to a new SEC identifier through a holding-company reorganization (Exxon Mobil, BlackRock, Bunge, Ferguson) were looked up under the new one, which has no 2022 filings. The repair searches each firm's full filing history and, for reorganized firms, the identifier that filed in 2022. It adds \covadded{} firms worth \covaddedtn{} trillion dollars, \covaddedshare\% of the repaired sample's market value, and raises the sample from \covorig{} to \nfirms{} firms. Of the \covbig{} SEC registrants worth at least \$1 billion in the price data, \covmissv{} still have no pre-release 10-K: \covforeign{} are foreign firms that file annual reports on forms 20-F or 40-F and are excluded by design, \covnotenk{} filed no 10-K in the year before the release (new listings, spin-offs, changes of fiscal year), and \covsucc{} trade under an identifier that belongs to a different 2022 firm (a later merger or a special-purpose acquisition company). Three firms with several share classes (Visa, Berkshire Hathaway and Coca-Cola Consolidated) report no total share count in the SEC's structured data for 2022 and are missing for that reason. For firms with several share classes that do report weighted-average shares, I use that count times the traded class's price. Firms delisted by 2026 are missing too (Section~\ref{sec:limits}). The tests on filing text (Section~\ref{sec:results}, last part) use the original \covorig{} firms, because the filing texts and records behind them were downloaded only for those firms.
+
+\begin{table}[t]
+\centering
+\caption{The sample}
+\label{tab:sample}
+\small
+\input{tables/sample}
+\par\vspace{4pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Notes:} The 10-K sample is all firms worth at least \$1 billion on 30 November 2022 with a 10-K filed in the prior year. The workforce sample is the subset matched to the firm scores of \citet{eisfeldt2026generative}. The last row is the share of the cross-firm variance of each exposure measure that lies within two-digit SIC industries.
+\end{minipage}
+\end{table}
+
+\subsection{Two measures of exposure}
+
+The first measure comes from the text of each firm's last 10-K filed before ChatGPT. I count nine phrases: artificial intelligence, machine learning, deep learning, neural network, natural language processing, computer vision, large language model, generative AI, and ChatGPT or GPT-$n$. I leave out the bare abbreviation ``AI'', which matches too many unrelated strings in filings. Exposure is the count per 10,000 words, in logs of one plus the rate, scaled to mean zero and standard deviation one. Only \shareany\% of firms use any of these phrases, mostly in software, electronics and specialty finance. The measure picks out firms that were already building, selling or using machine learning before generative AI.
+
+The second measure is the firm-level workforce exposure of \citet{eisfeldt2026generative}. It combines each occupation's exposure to language models, from \citet{eloundou2024gpts}, with each firm's mix of occupations. It is high where workers do tasks that language models can do: software, finance, insurance and business services. The scores are keyed by Compustat identifiers, which I link to SEC identifiers with the public table in \citet{gow2024farr}; \nfirmsw{} firms match. I scale it to standard deviation one.
+
+The two measures are related but different: their correlation is \correxp. The 10-K measure uses only text filed before the release. The workforce measure uses firms' 2022 occupation mix, but the occupation ratings of \citet{eloundou2024gpts} were made in 2023; they describe tasks, not firms, so they cannot respond to how any firm's stock moved. The workforce scores match \nfirmsw{} of the \nfirms{} firms, and the unmatched firms were more volatile before the release, so the workforce sample leans toward calmer stocks (mean annualized volatility in December 2020--November 2022 of \rvmatched{} against \rvunmatched{}). Within-industry variation is what the design uses, and both measures have plenty of it: \withinw\% of the variance of workforce exposure and \withinten\% of 10-K exposure lies within industries.
+
+\subsection{Volatility}
+
+For each firm and month I use the daily returns in that month (at least 15 days). Total volatility is their annualized standard deviation. In the spirit of \citet{campbell2001}, I split it with a regression of the firm's daily return on the S\&P 500 return (the SPY fund) within the month. The slope is the firm's market beta for the month. Systematic volatility is the absolute beta times the market's volatility; idiosyncratic volatility is the standard deviation of the residual. I use logs of the three volatility measures, so coefficients read as percent changes. The panel has \nfm{} firm-months.
+
+\subsection{Filings text}
+
+For the tests on investors, I download the main document of every 10-K and 10-Q filed by sample firms from 2018 to 2026, remove HTML and the hidden data tags of inline XBRL, and count words. Removing the hidden tags matters: firms switched to inline XBRL between 2019 and 2021, and if the tags are kept, a firm's first filing in the new format looks like a large rewrite. For each filing I compute its similarity to the same firm's filing of the same type about a year earlier (cosine similarity of word counts, as in \citealp{cohen2020lazy}). Net income and total assets for each filing come from the SEC's XBRL financial data.

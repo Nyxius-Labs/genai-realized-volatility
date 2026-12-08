@@ -1,0 +1,84 @@
+\section{Measurement details}
+\label{app:measure}
+
+\paragraph{AI phrases.} Counted case-insensitively in the full text of the 10-K, after HTML tags and inline XBRL headers are removed, allowing a space or hyphen between words: \textit{artificial intelligence; machine learning; deep learning; neural network(s); natural language processing; computer vision; large language model(s); generative AI} or \textit{generative artificial intelligence} or \textit{GenAI; ChatGPT} or \textit{GPT-3/4/5}. The bare abbreviation ``AI'' is counted separately and not used.
+
+\paragraph{Market value.} Price on 30 November 2022 is the price actually traded that day: public quote services report closes adjusted for later splits, so I undo every split after that date. Shares outstanding come from the SEC's XBRL data (cover-page shares for the quarter ending nearest the date, summed over share classes, with balance-sheet shares as a fallback for firms with several classes).
+
+\paragraph{Workforce exposure.} Firm scores (total exposure, in standard units) from \citet{eisfeldt2026generative}, keyed by Compustat GVKEY and linked to SEC CIK codes with the link table in \citet{gow2024farr}, using the link active on 30 November 2022. A core-task version gives the same results (Table~\ref{tab:robust}). The occupation ratings behind the scores were made in 2023; the firms' occupation mix is from 2022.
+
+\paragraph{First mentions of generative AI.} SEC full-text search, 10-K, 10-Q and 8-K filings, January 2022 to November 2026, for ``generative AI'', ``generative artificial intelligence'', ``large language model(s)'', ``ChatGPT'' and ``GenAI''.
+
+\paragraph{Filing text.} Main documents of original 10-K and 10-Q filings, 2018--2026, downloaded for all registrants in the filing histories (about 16,000 10-Ks and 48,000 10-Qs); the sample firms give \npairsk{} 10-K pairs and \npairsq{} 10-Q pairs a year apart. Tokens are lowercase letter strings of two or more letters. Similarity is the cosine of word-count vectors between a filing and the same firm's filing of the same type filed 330--400 days earlier. The lazy-prices test uses this measure; the rewriting test uses a tf-idf version, which down-weights words used in almost every filing. Table~\ref{tab:lazy} reports all three similarity measures.
+
+\section{More checks on the volatility design}
+\label{app:checks}
+
+\paragraph{Placebo release dates.} I move the release to each month from January 2020 to December 2021 and estimate equation~\eqref{eq:did} on the twelve months either side (ending no later than November 2022). If the design and its standard errors are sound, the 24 estimates should scatter about as widely as their standard errors and about 5\% should be significant. For workforce exposure and total volatility they do: the standard deviation of the estimates is \fakewvolsd\%, the average standard error \fakewvolse\%, and \fakewvolrej\% are significant. For 10-K exposure they do not: the estimates have a standard deviation of \faketenvolsd\% against an average standard error of \faketenvolse\%, and \faketenvolrej\% are significant. For betas the shares are \faketenbetarej\% (10-K) and \fakewbetarej\% (workforce). The windows overlap, are shorter than the main window and include 2020, so these are rough checks, but they show that the 10-K comparison carries slow-moving differences that firm-clustered standard errors do not capture.
+
+\section{Post-hoc checks added after a referee report (8 December 2026)}
+\label{app:revision}
+
+All checks in this section were specified after every other result in the paper had been seen (docs/amendment\_2026-12-08\_referee.md; code/revision\_checks.py). Workforce exposure, log volatility, firm-clustered standard errors unless stated.
+
+\paragraph{Volatility split against equal-weighted indexes.} Re-running the monthly split against the equal-weighted mean return of the sample firms, systematic volatility within two-digit industries through November 2026 changes by \rvextlsvolew\% (s.e.\ \rvextlsvolewse), against \rvextlsvol\% (s.e.\ \rvextlsvolse) with the S\&P 500 and \rvextlsvolrsp\% (s.e.\ \rvextlsvolrspse) with the equal-weighted S\&P 500. Idiosyncratic volatility is \rvextlivol\% (s.e.\ \rvextlivolse) against the S\&P 500 and \rvextlivolew\% (s.e.\ \rvextlivolewse) against the equal-weighted index. Without industry effects, over the first two years, both parts rise (idiosyncratic \rvrawlivol\%, s.e.\ \rvrawlivolse; systematic against the equal-weighted index \rvrawlsvolew\%, s.e.\ \rvrawlsvolewse).
+
+\paragraph{Joint tests and the wild bootstrap.} For the six pre-release half-year coefficients, the firm-clustered Wald statistic is \jtprechi{} ($p\jtprep$); a wild-cluster restricted bootstrap (Rademacher weights, 1,999 draws, null imposed) gives $p\jtprewf$ clustering by firm (the smallest attainable) and $p\jtprewm$ clustering by month (\jtnmonth{} months). The six coefficients also differ from each other ($p\jtpreeqp$), so the rejection does not come from the choice of base half-year. For the eight post-release coefficients the firm-clustered test gives $p\jtpostp$ and the bootstrap $p\jtpostwf$ by firm and $p\jtpostwm$ by month; the two-way-clustered $p\evjointwfposttw$ is not confirmed. The placebo dates in Appendix~\ref{app:checks} compare 12-month averages, over which the June 2020 and June 2021 dips largely cancel, which is why they do not reject. For the main estimate, the bootstrap gives a 95\% percentile-$t$ interval from \wildmainfirmlo\% to \wildmainfirmhi\% (firm clusters) over two years, and from \wildextindlo\% to \wildextindhi\% through 2026 with two-digit-industry clusters.
+
+\paragraph{The options study's design.} With firm and calendar-month effects only, January 2021 to December 2024 and Post from January 2023, as in \citet{gandhi2026equity} but without their firm and bond controls (some not on disk) and on this sample rather than bond issuers, log volatility rises \gdlrv\% (s.e.\ \gdlrvse), volatility in levels \gdrv{} points (s.e.\ \gdrvse) on a mean of \gdmeanrv\%, idiosyncratic volatility \gdlivol\% (s.e.\ \gdlivolse) and systematic volatility \gdlsvol\% (s.e.\ \gdlsvolse). With two-digit-industry and size effects in the same window, log volatility changes by \gdlrvind\% (s.e.\ \gdlrvindse).
+
+\paragraph{Sensitivity to parallel-trend violations.} Following the relative-magnitudes idea of \citet{rambachan2023more}, in a simplified form (identified set plus 1.96 standard errors, with the largest change between adjacent pre-release half-year coefficients, \rrmzero\%, treated as known rather than estimated, and without their conditional inference), the average of the first four post-release half-year coefficients, \rrtheta\% (s.e.\ \rrse), has a robust upper end of \rrhizero\% when post-release violations are ruled out, \rrhiquarter\% when they may reach a quarter of the largest pre-release change, \rrhihalf\% at one half and \rrhione\% at one. A 2.6\% rise is excluded only below \rrbreaksix{} times the largest pre-release change, and a 7\% rise below \rrbreakseven{} times.
+
+\paragraph{Measurement error.} Within two-digit industries the two exposure measures correlate \corrmeasind{} (\correxp{} overall). Using 10-K exposure $\times$ Post as an instrument for workforce exposure $\times$ Post, with the fixed effects of equation~\eqref{eq:did}, the first stage is \ivmainfs{} (s.e.\ \ivmainfsse, $F=\ivmainF$) and the 2SLS estimate \ivmain\% (s.e.\ \ivmainse) over two years and \ivext\% (s.e.\ \ivextse) through 2026; without industry effects \ivmainraw\% (s.e.\ \ivmainrawse) and \ivextraw\% (s.e.\ \ivextrawse). The two-year within-industry interval excludes 7\% only narrowly (upper end \ivmainhi\%) and the one through 2026 does not, and the 10-K measure's own pre-release trend makes it a doubtful instrument, so attenuation of the within-industry estimate remains possible.
+
+\paragraph{Firms without a workforce score.} On all \nfirms{} firms, an indicator for lacking a workforce score $\times$ Post gives \unm\% (s.e.\ \unmse) over two years and \unmext\% (s.e.\ \unmextse) through 2026, but \unmplac\% (s.e.\ \unmplacse) with the release dated December 2020: unmatched firms were on a different path before the release, so the workforce results describe the matched firms only.
+
+\section{Filing tests in full}
+\label{app:filings}
+
+\begin{table}[H]
+\centering
+\caption{Lazy-prices alphas by similarity measure and weighting}
+\label{tab:lazy}
+\small
+\input{tables/lazy}
+\par\vspace{4pt}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\textit{Notes:} Long most-similar fifth, short least-similar fifth, next-month return, Fama--French three-factor alpha in percent a month; Newey--West standard errors (6 lags) in parentheses. Before: January 2019--November 2022. Value weights are November 2022 market values.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Filing length and readability: every planned outcome}
+\label{tab:obfus}
+\small
+\input{tables/obfus}
+\par\vspace{4pt}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\textit{Notes:} Coefficient on news $\times$ Post. Levels: firm-by-form and form-by-quarter effects; changes: form-by-quarter effects; log assets control; standard errors clustered by firm.
+\end{minipage}
+\end{table}
+
+\paragraph{Filing speed.} A plan written before its outcomes (\texttt{docs/plan\_filings.md}) asked whether prices absorb complex filings faster after the release. It uses \nspeed{} 10-K and 10-Q filings with no earnings announcement within three days before or one day after. Table~\ref{tab:speed} reports the estimates. The immediate reaction to more complex filings became smaller after the release (\speedb, s.e.\ \speedse), the opposite of the prediction, but the placebo that dates the release December 2020 is much larger (\speedplac, s.e.\ \speedplacse). The design fails its placebo, so the test is uninformative. The placebo was run only for the two return outcomes; the three abnormal-volume outcomes, which are also significant, have none, and I do not interpret them. (The first version of the code excluded the wrong window around earnings announcements; the results here use the planned window.)
+
+\begin{table}[H]
+\centering
+\caption{Filing-speed test}
+\label{tab:speed}
+\small
+\input{tables/speed}
+\par\vspace{4pt}
+\begin{minipage}{0.9\textwidth}\footnotesize
+\textit{Notes:} Coefficient on filing complexity (firm's pre-release mean log filing size, standardized) $\times$ Post, with firm and form-by-month effects and current log filing size; standard errors clustered by firm. Outcomes scaled by the firm's estimation-window standard deviation of abnormal returns.
+\end{minipage}
+\end{table}
+
+\section{How this paper was done}
+\label{app:plan}
+
+An analysis plan for the 10-K exposure measure---phrase list, sample rules, specifications and checks---was committed to the project repository before any regression was run (\texttt{docs/analysis\_plan.md}). It was not filed with an outside registry. Plans for the filing tests say they were written before their outcomes. The lazy-prices and filing-length plans (\texttt{docs/plan\_lazy\_prices.md}, \texttt{docs/plan\_obfuscation.md}) were committed together with their results, so the order cannot be checked from the repository. The filing-speed plan (\texttt{docs/plan\_filings.md}) was committed with its code on 4 December 2026, and the test was first run on 7 December. The workforce measure, the beta comparison across indexes, the AI-talk event study, the rewriting test and all checks marked as added in the table notes came later, after the first results were seen. The first run of the planned 10-K design, before the sample fixes recorded in the repository, gave $-1.9\%$ (s.e.\ 1.2) for total volatility; the reported \tenlrv\% (s.e.\ \tenlrvse) is from the repaired sample.
+
+\paragraph{Deviations from the plans.} The plan for the 10-K measure also listed an any-mention indicator (total volatility $-0.3\%$, s.e.\ 1.7; beta $0.050$, s.e.\ 0.022; \texttt{output/did.csv}) and named four AI news days, all reported in Section~\ref{sec:results}. Its sample rule---every firm worth at least \$1 billion with a pre-release 10-K---was first implemented with a collection bug, since repaired (Section~\ref{sec:data}); three multi-class firms still lack a share count. The lazy-prices plan's CAPM and Fama--French five-factor alphas and firm-level check are not reported (CAPM alphas are printed by the code), nor is the filing-length split by size. The filing-speed test was run only during the audit of this paper; its continuation slopes, earnings-day placebo and split by form are printed by the code but not reported, because the main placebo already fails. A dated note in \texttt{docs/} lists these deviations. The log in \texttt{docs/versions.md} records the other versions of the idea that were tried (an AI return factor, Nvidia earnings spillovers and AI-lab launch days); its early rows are from the uncorrected sample.
+
+Prices are daily closes adjusted for splits and dividends from Yahoo Finance's public chart service; filings and financial data come from SEC EDGAR; Fama--French factors come from Kenneth French's data library. All code is in the project repository.

@@ -1,0 +1,136 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Volatility within industries did not change on average}
+
+Table~\ref{tab:main} gives the main estimates of equation~\eqref{eq:did}. Columns (2) and (4) are the full design, which compares firms only with others in the same two-digit industry and month. For both measures, total and idiosyncratic volatility did not change after the release. The coefficients are \tenlrv\% and \wlrv\% for total volatility, with standard errors of \tenlrvse{} and \wlrvse{} percentage points. Systematic volatility rose slightly, by \tenlsvol\% and \wlsvol\%, neither distinguishable from zero in this window. Over the window to November 2026 the workforce estimate is \wextlsvol\% (s.e.\ \wextlsvolse; \wextlsvoltw{} clustered by firm and month), the only volatility component that moves in the direction the theory predicts for later years; since systematic volatility here is measured against the S\&P 500, it shares the index issue discussed below.
+
+\begin{table}[t]
+\centering
+\caption{Volatility and beta after ChatGPT}
+\label{tab:main}
+\small
+\input{tables/main}
+\par\vspace{4pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Notes:} Each cell is the coefficient $b$ on Exposure $\times$ Post in equation~\eqref{eq:did}, December 2020 to November 2024, per standard deviation of exposure. Volatility coefficients are in percent (log points $\times$ 100); beta coefficients are in units of beta, against the S\&P 500. Standard errors clustered by firm in parentheses. $^{*}$, $^{**}$, $^{***}$: significant at 10\%, 5\%, 1\%, before any correction for the number of tests. With standard errors clustered by firm and month, the beta standard errors in columns (2) and (4) are \tenbetatwse{} and \wbetatwse.
+\end{minipage}
+\end{table}
+
+Figure~\ref{fig:eventvol} shows the same comparison over time. For workforce exposure (right panel), the coefficients are small before the release and after it, through November 2026. They do not trend, but two pre-release half-years (June 2020 and June 2021) are more than two standard errors below zero, and a joint test rejects that all pre-release coefficients are zero ($p\evjointwfpre$); after the release the joint test gives $p\evjointwfpost$ with firm-clustered errors, but $p\evjointwfposttw$ with errors clustered by firm and month; a wild-cluster bootstrap (Appendix~\ref{app:revision}) gives $p\jtpostwf$ by firm and $p\jtpostwm$ by month for the post-release set, so the two-way rejection is not confirmed, while the pre-release rejection is ($p\jtprewf$ and $p\jtprewm$). For 10-K exposure (left panel), the picture before the release is different: firms that talked about AI were less volatile than their peers in 2019 and 2020 and caught up during 2021 and 2022. After the release the coefficients stay near the mid-2022 level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/event_vol.pdf}
+\caption{Total volatility of exposed firms, by half-year}
+\label{fig:eventvol}
+\par\vspace{2pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Notes:} Coefficients on Exposure $\times$ half-year dummies in equation~\eqref{eq:did}, with June--November 2022 left out, and 95\% confidence intervals (standard errors clustered by firm). Labels mark the first month of each half-year. The dashed line is the release of ChatGPT.
+\end{minipage}
+\end{figure}
+
+How large an effect do these estimates exclude? For workforce exposure the 95\% interval for total volatility runs from \wlo\% to \whi\% over the first two years and from \wextlo\% to \wexthi\% through November 2026; clustering by firm and month barely changes it. The minimum detectable effect is about \wmde\% per standard deviation. Measured against the cross-firm standard deviation of log volatility (\sdlrv), the interval's half-width is a few hundredths of a standard deviation. \citet{gandhi2026equity} estimate that at-the-money implied volatility rose by 2.1 percentage points per standard deviation of the same workforce measure, about 7\% of its mean, for bond-issuing firms over 2021--2024, with firm and month effects but no industry-by-month effects. The realized interval here, per standard deviation and within industries, excludes rises above \whi\% (\wexthi\% to 2026). The two estimates are not measured within the same comparison groups. Estimating their design on realized volatility (firm and month effects only, January 2021 to December 2024, Post from 2023, no controls; post hoc) gives \gdlrv\% per standard deviation (s.e.\ \gdlrvse), or \gdrv{} points on a mean of \gdmeanrv\% (\gdrvpct\% of the mean): about half of their implied rise. Adding industry effects in the same window gives \gdlrvind\% (s.e.\ \gdlrvindse).
+
+This interval describes the equally weighted average firm. Weighting firms by market value, the workforce estimate is \wcap\% (s.e.\ \wcapse) with an interval reaching \wcaphi\% (\wcapexthi\% to 2026), and for 10-K exposure it is \tencap\% (s.e.\ \tencapse). Market-value weights are concentrated (the ten largest firms carry about a quarter of the weight, equivalent to roughly a hundred equally weighted firms), so these estimates are noisy and depend on a few firms. Apple, the largest, and Alphabet, the third largest, have almost no workforce exposure, while Microsoft, the second largest, is highly exposed; without the 20 largest firms the weighted workforce estimate through 2026 is \wcapxtwext\% (s.e.\ \wcapxtwextse). Splitting by size tells the same story: among firms worth \$10 billion or more the workforce estimate through 2026 is \wbigext\% (s.e.\ \wbigextse, interval up to \wbigexthi\%), and among smaller firms \wsmallext\% (s.e.\ \wsmallextse). For 10-K exposure the weighted and large-firm estimates are positive and significant, but the 10-K design has a pre-release trend, so they are not clean estimates. The bound is therefore a statement about the typical, mostly mid-sized firm; for large exposed firms the point estimates are positive, and a rise of up to about 3 to 5 percent per standard deviation cannot be ruled out.
+
+For 10-K exposure the interval from the same calculation is \tenlo\% to \tenhi\%, but it should not be read as a bound. The placebo test that dates the release December 2020 finds \tenplac\% (s.e.\ \tenplacse), and placebo dates in each month of 2020 and 2021 produce estimates that vary far more than their standard errors suggest (Appendix~\ref{app:checks}). Allowing exposed firms their own linear trend gives \tentrend\% (s.e.\ \tentrendse), with an interval from \tentrendlo\% to \tentrendhi\%. What the 10-K measure shows is that whatever made these firms more volatile began before ChatGPT, and the release did not add a visible jump.
+
+\subsection{The null depends on how industries are drawn}
+
+\begin{table}[t]
+\centering
+\caption{Checks on the volatility estimates}
+\label{tab:robust}
+\small
+\input{tables/robust}
+\par\vspace{4pt}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} Coefficients on Exposure $\times$ Post, in percent, with standard errors in parentheses (clustered by firm unless the row says otherwise). Each row changes one thing from the baseline (Table~\ref{tab:main}, columns 2 and 4). Industry rows replace two-digit SIC $\times$ month effects with the stated grain. The linear-trend row adds Exposure $\times$ a linear month trend. The pre-period volatility row adds quintiles of December 2020--November 2022 volatility interacted with month. The weighted rows weight firms by their November 2022 market value or its square root. The top-quintile rows compare the top fifth of exposure with the other four fifths. The placebo row dates the release December 2020 and uses January 2019 to November 2022. Blank cells: not estimated for that measure. The plan covered the 10-K columns of the baseline, industry-clustered, extended-window, pre-period-volatility, top-quintile, drop-tech, drop-financials and placebo rows; everything else, including all workforce columns, was added after the main results were seen.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:robust} varies the design one step at a time. Clustering differently, extending the window, moving the release to March or June 2023, adding a linear trend, dropping technology or financial firms, and using the core-task workforce score all leave the volatility estimates near zero.
+
+The industry grain matters. Without industry effects, workforce exposure goes with \wgrainnone\% more volatility after the release (s.e.\ \wgrainnonese), nearly five standard errors. With one-digit SIC sectors it is \wgrainone\% (s.e.\ \wgrainonese); with two-digit industries, zero; with three-digit industries, \wgrainthree\% (s.e.\ \wgrainthreese). Workforce exposure is high in finance, insurance, software and business services, and those industries as a group became more volatile after 2022. Within them, the more exposed firms did not become more volatile than their neighbors. Whether the industry-wide rise is an effect of exposure or of other shocks to those industries, above all higher interest rates and the bank failures of March 2023, these data cannot say: about half of the variance of workforce exposure is between two-digit industries, and the design uses only the other half. The null result is a statement about firms within two-digit industries.
+
+\begin{table}[t]
+\centering
+\caption{Workforce exposure by fifths}
+\label{tab:quint}
+\small
+\input{tables/quint}
+\par\vspace{4pt}
+\begin{minipage}{0.85\textwidth}\footnotesize
+\textit{Notes:} Coefficients on indicators for each fifth of workforce exposure $\times$ Post, against the least exposed fifth, with the fixed effects of equation~\eqref{eq:did}, December 2020 to November 2024. Volatility in percent, beta in units of beta. Standard errors clustered by firm. The joint tests are Wald tests that all four coefficients are zero, in the main window, in the window extended to November 2026, and with the release dated December 2020 (January 2019 to November 2022). Added after the main results were seen.
+\end{minipage}
+\end{table}
+
+The linear specification also hides a pattern across the distribution (Table~\ref{tab:quint}). Firms in the third and fourth fifths of workforce exposure became \qlrvd\% and \qlrve\% more volatile than the least exposed fifth in the first two years, while the most exposed fifth changed by \qlrvf\% (s.e.\ \qlrvfse). The four coefficients are jointly significant at the 5\% level ($p=\qjointmain$) but not over the window to 2026 ($p=\qjointext$), and the placebo is clean ($p=\qjointplac$). The top-quintile row of Table~\ref{tab:robust}, \wtop\% (s.e.\ \wtopse), compares the top fifth with the other four together, including the middle fifths that rose; against the bottom fifth alone the top fifth did not change. I tested several cuts of the exposure distribution, so I read this as a pattern worth checking in other data, not as an established effect.
+
+\subsection{Betas: the index matters}
+
+The theory predicts that systematic risk rises as a technology spreads. The bottom row of Table~\ref{tab:main} shows betas against the S\&P 500 rising by \tenbeta{} per standard deviation of 10-K exposure (s.e.\ \tenbetase) and \wbeta{} for workforce exposure (s.e.\ \wbetase). The 10-K estimate is not evidence of a change at the release: its placebo is as large (\tenbetaplac, s.e.\ \tenbetaplacse), it loses significance with standard errors clustered by firm and month (s.e.\ \tenbetatwse), and with an exposure-specific linear trend it is \tenbetatrend{} (s.e.\ \tenbetatrendse). For workforce exposure the placebo is zero and the rise, if any, comes late: \wbetaext{} (s.e.\ \wbetaextse) over the window to November 2026.
+
+\begin{table}[t]
+\centering
+\caption{Betas against four market measures}
+\label{tab:beta}
+\small
+\input{tables/beta}
+\par\vspace{4pt}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} Monthly betas of each firm on the stated market return, regressed on Exposure $\times$ (December 2022--November 2024) and Exposure $\times$ (December 2024 onward) with the fixed effects of equation~\eqref{eq:did}, December 2020 to November 2026 (September 2026 for the Fama--French market). The difference rows use the difference between a firm's two monthly betas as the outcome. The last two rows use, first, the betas implied by each firm's December 2020--November 2022 loadings on RSP and on SPY $-$ RSP, held fixed as the indexes moved, and second, the firm's own monthly loading on SPY $-$ RSP in a regression that also includes RSP; both added in the audit. Betas are winsorized at 0.5\% and 99.5\%. Standard errors clustered by firm in parentheses and by firm and month in brackets; stars use firm clustering. Added after the main results were seen, except the S\&P 500 row.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:beta} and Figure~\ref{fig:eventbeta} show how the answer depends on the market measure. For workforce exposure in 2025--26, the beta coefficient is \betaspy{} against the cap-weighted S\&P 500 (s.e.\ \betaspyse), \betaff{} against the value-weighted US market (s.e.\ \betaffse), \betarsp{} against the equal-weighted S\&P 500 (s.e.\ \betarspse), and \betaew{} against an equal-weighted index of the sample firms (s.e.\ \betaewse). None is significant at the 5\% level, and the interval for the equal-weighted S\&P 500 runs up to \betarsphi, so it does not rule out a rise as large as the cap-weighted point estimate. The difference between the cap-weighted and equal-weighted betas, estimated directly, is \betadiff{} (s.e.\ \betadiffse; \betadifftw{} clustered by firm and month), against \betadiffearly{} (s.e.\ \betadiffearlyse) in 2023--24. It is a weak result: it is not significant at the 5\% level, placebo dates show that firm-clustered standard errors for workforce betas are too small, and it does not survive the false-discovery-rate correction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/event_beta.pdf}
+\caption{Beta of workforce-exposed firms against two versions of the S\&P 500}
+\label{fig:eventbeta}
+\par\vspace{2pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Notes:} Coefficients on workforce exposure $\times$ half-year dummies, with June--November 2022 left out, for monthly beta estimated against the S\&P 500 (SPY, blue) and the equal-weighted S\&P 500 (RSP, red), with 95\% confidence intervals (standard errors clustered by firm). The window is June 2019 to November 2026.
+\end{minipage}
+\end{figure}
+
+The two indexes hold the same 500 stocks, so the gap between the betas reflects weights. After 2022 a few very large firms tied to AI made up a growing share of the cap-weighted index, and the index moved less like the typical stock: the correlation between daily returns on the two versions was \corrnineteen{} in 2019, \corrtwentytwo{} in 2022, \corrtwentyfour{} in 2024, \corrtwentyfive{} in 2025 and \corrtwentysix{} in January--November 2026.
+
+Did exposed firms change, or did the index? To find out, I fix each firm's loadings on the equal-weighted index and on the gap between the two indexes at their December 2020--November 2022 values, and compute the monthly betas those unchanged loadings imply as the indexes moved afterwards. Within industries, workforce exposure was already tied to a larger pre-release loading on the gap (correlation \wcorrpres). With loadings held fixed, the implied difference between cap-weighted and equal-weighted betas rises by \wsyndiff{} per standard deviation of workforce exposure in 2025--26 (s.e.\ \wsyndiffse), more than the \betadiff{} actually observed. And the firms' own loading on the gap, estimated month by month, did not rise and if anything fell (\wownbs, s.e.\ \wownbsse). If the firms had not changed at all, the observed gap would equal the implied one; it is \gapdiff{} smaller (s.e.\ roughly \gapdiffse{} treating the two errors as independent). So the index changed, and exposed firms, if anything, moved partly away from the largest stocks, which offsets part of the index effect. (The standard error of the implied gap ignores that all loadings are estimated on the same pre-release days, so their errors are correlated across firms; the comparison with the observed gap is not a formal test; and the firms' own loading has a wide interval, from \wownbslo{} to \wownbshi, so this is a description, not a sharp test.) A beta measured against the S\&P 500 partly measures how much a firm moves with a few large firms, and that part grew because the index changed. The same holds for the 10-K measure (implied \tensyndiff, s.e.\ \tensyndiffse; observed \tenbetadiff). For the cost of capital the practical point is that a practitioner who estimates beta against the S\&P 500 would see a small rise for exposed firms that has nothing to do with the firms themselves.
+
+\subsection{Stress days and AI news days}
+
+If AI made exposed stocks more fragile, it should show on bad days. It does not. On days with VIX at 30 or above, exposed stocks moved about as much more than their peers after the release as before it: the difference is \stint{} percentage points (s.e.\ \stintse). This test has little power: there were \hvpost{} such days after the release against \hvpre{} before, most of them in 2020. A version that uses every day, with the size of the S\&P 500's move in place of the stress indicator, finds \spyint{} percentage points per percentage point of market move (s.e.\ \spyintse). That estimate comes from the COVID crash: when the comparison period starts in December 2020 it is \spyintnc{} (s.e.\ \spyintncse), and the stress-day estimate is \stintnc{} (s.e.\ \stintncse).
+
+The plan named four AI news days. The daily slope of absolute returns on 10-K exposure, which averages \slopemean{} percentage points with a standard deviation of \slopesd{} over \ndays{} days, was \namednvidia{} on 25 May 2023, the day after Nvidia raised its revenue guidance: \namednvidiaz{} standard deviations above its average, ranked \namednvidiarank{} of \ndays{} days. It was \nameddeepseek{} on 27 January 2025, when Nvidia lost about a sixth of its value after DeepSeek's release (\nameddeepseekz{} standard deviations above average), \namedchatgpt{} over the first eight trading days after ChatGPT's release, and \namedgpt{} on the release of GPT-4. One large day out of four is not a pattern.
+
+\subsection{Talking about AI}
+
+By November 2026, \talkany{} of the \covorig{} firms in the original sample had mentioned generative AI in a filing (two first did so in 2022, the rest from 2023 on); \talktreated{} have enough data before and after for the stacked event study. If talking about generative AI made investors treat a firm as an AI stock, its returns should start to move with AI stocks. The loading on the AIQ fund changed by \talkb{} (s.e.\ \talkse) in quarters 0 to 4 after the first mention compared with the quarter before. The share of the firm's return variance explained by the fund, a second outcome the code also computes, rose by \talkrtwo{} percentage points (s.e.\ \talkrtwose), with a pre-trend of \talkrtwopre{} (s.e.\ \talkrtwopres); with the BOTZ robotics-and-AI fund the rise is similar but so is the pre-trend. So there is weak evidence of slightly more co-movement with AI stocks and no change in the size of the loading. Table~\ref{tab:other} collects this and the other secondary tests.
+
+\begin{table}[t]
+\centering
+\caption{Secondary tests}
+\label{tab:other}
+\small
+\input{tables/other}
+\par\vspace{4pt}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\textit{Notes:} Stress: coefficients from the regression of the daily within-industry slope of absolute returns on 10-K exposure, Newey--West standard errors with 10 lags. AI talk: stacked event study around each firm's first generative-AI mention, quarters $-4$ to $+4$, not-yet-treated firms as controls. Lazy prices: equal-weighted long--short return on filing similarity (cosine of word counts), Fama--French three-factor alpha, Newey--West standard errors with 6 lags, \lazymonths{} months. Filing length: firm-by-form and form-by-quarter effects, standard errors clustered by firm. Text change: one minus tf-idf cosine similarity, winsorized at the 99th percentile, firm-by-form and industry-by-form-by-quarter effects. Stars are before any correction for the number of tests. Appendix~\ref{app:filings} reports every variant.
+\end{minipage}
+\end{table}
+
+\subsection{Investors' reading of filings}
+
+The last set of tests asks whether generative AI changed how investors read filings and how firms write them. Here the shock is the same for every firm, so the comparison is before and after the release, and the tests have less power than the volatility tests.
+
+\textit{Changes in filing text.} \citet{cohen2020lazy} show that firms that change the text of their filings earn lower returns in the following months, because investors do not notice the changes at first. If language models made changes easy to spot, this return gap should have shrunk. In this sample there is no such gap before the release: the long--short portfolio earned \lazypre\% a month after factor adjustment (s.e.\ \lazyprese), and the value-weighted version has the opposite sign. After the release it earned \lazypost\% (s.e.\ \lazypostse); the difference, \lazydiff{} (s.e.\ \lazydiffse), is not significant; with tf-idf similarity it is \lazytfdiff{} (s.e.\ \lazytfdiffse), and with tf-idf and value weights it is significant at 5\% (Table~\ref{tab:lazy}). In every version the post-release return moves toward the original pattern, not away from it. The test could detect only a change of about one percentage point a month, so it says little about whether AI would have removed a pattern of the usual size.
+
+\textit{Bad news and filing length.} \citet{li2008annual} finds that firms with lower earnings write longer reports. The pattern is strong here: filings for loss periods are \lossb\% longer than the same firm's other filings of the same type (s.e.\ \lossse), across \nfilings{} filings. After the release it changed by \losspost{} percentage points (s.e.\ \losspostse). But it was already weakening before: dating the release December 2020 gives \lossplac{} (s.e.\ \lossplacse), and year-by-year estimates put 2023 and 2024 close to 2022, below 2019--21, with 2025--26 in between and imprecise. Of the eighteen planned combinations of outcome, news measure and filing type, one other moved: the length response of 10-Ks to earnings declines fell after the release, by \decpost{} percentage points (s.e.\ \decpostse). With eighteen combinations, one or two significant at 5\% is what chance would produce.
+
+\textit{Did exposed firms rewrite their filings?} Firms with one standard deviation more workforce exposure changed their filings by \rewb{} more after the release (s.e.\ \rewse), against an average year-on-year change of \rewmean, a small decline that is significant only at the 10\% level.
+
+None of these tests finds a clear change, though the value-weighted tf-idf version of the lazy-prices test comes close. They differ from the earnings tests in \citet{ma2026generative} and \citet{wang2026large}, which find that prices absorb complex earnings news faster after the release; the patterns tested here were either absent before the release or already drifting.

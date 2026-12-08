@@ -1,0 +1,17 @@
+{
+ "big_ciks": 1856,
+ "missing_pre": 242,
+ "missing_with_subs": 63,
+ "missing_mcap_median_bn": 5.548877317779251,
+ "kept_mcap_median_bn": 4.685339159372951,
+ "missing_top20": "GOOG, DEO, WMT, JPM, PG, META, BAC, ASML, NVS, ACN, WFC, VZ, TTE, CRM, MS, RY, T, NFLX, GS, TD",
+ "recent_starts_after_2021_10k": 51,
+ "added_truncated_10k_filers": 34,
+ "added_list": "GOOG, WMT, PG, ACN, CRM, T, NFLX, NOW, PGR, USB, ABNB, SNOW, ANET, DELL, PPG, DDOG, HBAN, DASH, TPL, CHD, RBLX, SYF, UTHR, NWS, COIN, TOST, HOOD, IOT, NTRA, ASB, DNA, JOBY, TWST, HIMS",
+ "wf_firms_enlarged": 1263,
+ "wf_added_with_score": 22,
+ "missing_with_wf_score": 120,
+ "missing_wf_mcap_tn": 7.611145412963134,
+ "kept_wf_mcap_tn": 31.3241303720595,
+ "missing_wf_mcap_share": 0.19548199568399977
+}

@@ -1,0 +1,45 @@
+\section{Design}
+\label{sec:design}
+
+\subsection{Comparing firms in the same industry and month}
+
+The basic comparison is between firms with more and less exposure, before and after November 2022:
+\begin{equation}
+y_{im} = a_i + d_{s(i),m} + g_{q(i),m} + b \cdot \text{Exposure}_i \times \text{Post}_m + e_{im}.
+\label{eq:did}
+\end{equation}
+Here $y_{im}$ is a volatility measure or beta for firm $i$ in month $m$, and Post is one from December 2022 on. The firm effect $a_i$ removes each firm's usual level of volatility. The industry-by-month effect $d_{s(i),m}$ compares each firm only with firms in its own two-digit industry in the same month. The size-by-month effect $g_{q(i),m}$ does the same within quintiles of November 2022 market value. The main window runs 24 months on either side of the release, December 2020 to November 2024; I also extend it to November 2026. Standard errors are clustered by firm, as planned; I also report standard errors clustered by both firm and month, which are larger for betas.
+
+The industry-by-month effects carry most of the weight. Both exposure measures are concentrated in a few industries, and those industries moved for reasons that have nothing to do with AI after 2022, above all the rise in interest rates, which hit long-duration growth stocks and banks. Comparing a software firm only with other software firms in the same month removes these industry-wide moves. What is left is whether, within an industry, more exposed firms became more volatile after the release. I report results with and without these effects, because the difference between the two is itself informative.
+
+\subsection{Timing}
+
+To see when changes happen, I replace Post with half-year dummies (December to May and June to November), leaving out June to November 2022. The coefficients before the release show whether exposed firms were already on a different path. The coefficients after it show whether any change came at once, built up, or faded. A placebo test moves the release to December 2020 and uses data from 2019 to 2022 only.
+
+\subsection{Stress days and news days}
+
+To test whether exposed stocks became more fragile, I use daily data. On each trading day I take the cross-section of absolute returns, remove each industry's mean, and regress it on 10-K exposure and log size. The slope is how much more an exposed stock moved that day than a less exposed stock in its industry. I then regress this daily slope on an indicator for stress days (VIX at 30 or above), an indicator for the post-release period, and their product, with Newey--West standard errors. A second version replaces the stress indicator with the absolute S\&P 500 return that day. I also report the slope on days of named AI news.
+
+\subsection{Firms that start talking about AI}
+
+Firms began mentioning generative AI in their filings at different times between 2023 and 2026. I find each firm's first mention of ``generative AI'', ``large language model'' or ``ChatGPT'' in its 10-K, 10-Q or 8-K filings with the SEC's full-text search, and compare each firm's stock in the four quarters before and after that date with firms that had not yet mentioned it (a stacked event study). The outcome is the firm's loading on an AI stock fund (the AIQ ETF), net of the market and of its industry.
+
+\subsection{Tests on filings}
+
+For the lazy-prices test, at each month-end I sort firms into fifths by the similarity of their latest filing to the one a year earlier, buy the most similar fifth and sell the least similar, and hold for a month \citep{cohen2020lazy}. I compare the return of this portfolio, adjusted for the three Fama--French factors, before and after the release. For the bad-news test, I regress the log number of words in a filing on an indicator for a loss in that period and its interaction with Post, with firm-by-form effects, form-by-quarter effects, and log assets. For the rewriting test, the outcome is one minus the similarity of a filing to the one a year earlier, and the regressor is workforce exposure times Post, with firm-by-form and industry-by-form-by-quarter effects.
+
+\subsection{Inference, power and the number of tests}
+
+A null result is only as useful as the effects it can exclude. For each main estimate I report the 95\% interval and the minimum detectable effect, the true effect that a 5\% test would detect with 80\% probability (2.8 standard errors). For total volatility it is about \wmde\% per standard deviation of either exposure measure over the two-year window (\wmdeext\% for workforce exposure through November 2026, \wmdeextind\% with errors clustered by industry). For comparison, the cross-firm standard deviation of log volatility before the release is \sdlrv, and the mean absolute year-to-year change in a firm's average log volatility is \yoy\% (\yoynet\% after removing market-wide swings).
+
+Standard errors are only part of the uncertainty. The paper reports more than a hundred estimates across outcomes, exposure measures, windows and checks, and only the 10-K design and its checks were planned before any result was seen. Some estimates will be nominally significant by chance. Of the \bhm{} distinct coefficients in the tables, \bhnom{} are significant at 5\% with firm-clustered standard errors and \bhk{} survive a Benjamini--Hochberg false-discovery-rate correction at 5\% \citep{benjamini1995}. The survivors are the workforce estimates without industry effects, the workforce idiosyncratic-volatility estimate within one-digit sectors, and the 10-K systematic-volatility and beta estimates without industry effects; the level of the loss--length link; the market-value-weighted 10-K volatility estimates, the 10-K beta against the S\&P 500 in 2025--26 and its two differences from the equal-weighted beta (all of which carry the 10-K pre-trend); the stress-day slope when the 2020 crash is in the pre-period (it vanishes without it); the betas implied by unchanged loadings (a counterfactual, not a test); and the filing-speed abnormal-volume outcomes and both failed placebos. The correction removes the main 10-K beta estimate, the workforce total-volatility estimate within one-digit sectors, the large-firm and weighted-without-the-largest workforce estimates, the middle-quintile pattern, the change in the AI fund's explained variance, the filing-speed return outcome and the change in 10-K filing length; the workforce beta difference and the rewriting estimate were not significant at 5\% to begin with. I therefore treat those as leads, not findings. Placebo release dates give a second check on the standard errors. Moving the release to each month of 2020 and 2021, the workforce design rejects at the right rate for volatility (\fakewvolrej\% of 24 dates) but too often for betas (\fakewbetarej\%), and the 10-K design rejects far too often for both (\faketenvolrej\% and \faketenbetarej\%), because exposed and unexposed firms in that measure were on different paths before the release. Firm-clustered standard errors are therefore too small for betas and for anything using the 10-K measure.
+
+\subsection{Threats}
+
+\textit{Exposed firms differ in other ways.} They are larger, spend more on R\&D, and are valued more as growth firms. Firm effects remove permanent differences, and industry-month and size-month effects remove shocks common to an industry or size group. As an extra check I add pre-period volatility quintile by month effects, so that firms are compared only with firms that were equally volatile before the release.
+
+\textit{Something else happened in late 2022.} The Federal Reserve was raising rates fast. If exposed firms were more sensitive to rates, rates rather than AI could drive a change. Industry effects absorb much of this, the half-year coefficients show when any change began, and the placebo date tests whether the design finds ``effects'' in a period without a release.
+
+\textit{The measure picks up technology firms, not AI.} I drop SIC codes 35, 36 and 73 (computers, electronics, software and services) and rerun the design.
+
+\textit{Survivorship.} Firms are drawn from stocks listed in 2026. A firm that generative AI hurt badly enough to fail after 2022 is missing, and its volatility would likely have risen, which biases the estimates toward finding no rise. Firms that were acquired are missing too, and a target's volatility falls once a bid is announced, which biases the other way; several exposed software firms were acquired in these years. The net direction is unknown.
